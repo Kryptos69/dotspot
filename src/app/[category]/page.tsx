@@ -29,7 +29,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       <header className="mb-8 max-w-2xl">
-        <p className="flex items-center gap-2 text-sm font-medium text-accent dark:text-blue-400"><CategoryIcon slug={cat.slug} size={16} /> {cat.group} · {openCount} open now</p>
+        <p className="flex items-center gap-2 text-sm font-medium text-accent dark:text-emerald-400"><CategoryIcon slug={cat.slug} size={16} /> {cat.group} · {openCount} open now</p>
         <h1 className="mt-2 text-3xl font-bold tracking-tight text-ink dark:text-white sm:text-4xl">{cat.label}</h1>
         <p className="mt-2 text-neutral-500 dark:text-neutral-400">{cat.description}</p>
         <div className="mt-4 flex flex-wrap gap-2 text-sm">

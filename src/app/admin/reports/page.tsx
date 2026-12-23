@@ -23,7 +23,7 @@ export default function AdminReportsPage() {
             <li key={r.id} className="rounded-2xl border border-neutral-200 p-5 dark:border-neutral-800">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
-                  <p className="font-medium text-ink dark:text-white">{LABEL[r.type] ?? r.type} — <Link href={`/opportunities/${r.opportunitySlug}`} className="text-accent hover:underline dark:text-blue-400">{r.opportunityTitle}</Link></p>
+                  <p className="font-medium text-ink dark:text-white">{LABEL[r.type] ?? r.type} — <Link href={`/opportunities/${r.opportunitySlug}`} className="text-accent hover:underline dark:text-emerald-400">{r.opportunityTitle}</Link></p>
                   <p className="mt-1 text-sm text-neutral-500">{r.detail}</p>
                   <p className="mt-1 text-xs text-neutral-400">{formatDateTime(r.createdAt)}</p>
                 </div>

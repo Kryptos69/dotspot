@@ -40,7 +40,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-      <p className="mb-1 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-accent dark:text-blue-400"><ShieldAlert size={13} /> Admin console · signed in as {user.email}</p>
+      <p className="mb-1 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-accent dark:text-emerald-400"><ShieldAlert size={13} /> Admin console · signed in as {user.email}</p>
       <h1 className="text-3xl font-bold tracking-tight text-ink dark:text-white">Dotspot administration</h1>
       <nav className="no-scrollbar mt-6 flex gap-2 overflow-x-auto pb-1" aria-label="Admin">
         {NAV.map((n) => {

@@ -112,7 +112,7 @@ export function Header() {
                     </Link>
                   ))}
                   {user.role === "admin" && (
-                    <Link href="/admin" onClick={() => setUserOpen(false)} className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium text-accent hover:bg-blue-50 dark:hover:bg-blue-500/10">
+                    <Link href="/admin" onClick={() => setUserOpen(false)} className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium text-accent hover:bg-emerald-50 dark:hover:bg-emerald-500/10">
                       <LayoutDashboard size={16} /> Admin dashboard
                     </Link>
                   )}

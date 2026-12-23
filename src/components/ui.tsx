@@ -52,7 +52,7 @@ export function SectionHeading({ title, subtitle, href, linkLabel }: { title: st
         {subtitle && <p className="mt-1 text-sm text-neutral-500 dark:text-neutral-400">{subtitle}</p>}
       </div>
       {href && (
-        <a href={href} className="shrink-0 text-sm font-medium text-accent hover:underline dark:text-blue-400">
+        <a href={href} className="shrink-0 text-sm font-medium text-accent hover:underline dark:text-emerald-400">
           {linkLabel || "View all"} →
         </a>
       )}

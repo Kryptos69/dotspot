@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { Github, Mail, Twitter } from "lucide-react";
 import { Logo } from "./Logo";
+import { SocialRow, SOCIAL_LINKS } from "./Socials";
 import { CATEGORIES } from "@/lib/categories";
 import { formatDateTime } from "@/lib/deadlines";
 
@@ -15,10 +15,15 @@ export function Footer({ lastSyncedAt, demoMode }: { lastSyncedAt?: string | nul
               Your next Web3 opportunity starts here. Discover jobs, hackathons, grants, bounties and more — everything worth building for, in one place.
             </p>
             <p className="mt-4 text-xs font-medium uppercase tracking-wide text-neutral-400">Discover. Build. Earn. Grow.</p>
-            <div className="mt-5 flex gap-2">
-              <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository" className="grid h-9 w-9 place-items-center rounded-full border border-neutral-300 text-neutral-600 hover:bg-white dark:border-neutral-700 dark:text-neutral-300 dark:hover:bg-neutral-800"><Github size={16} /></a>
-              <a href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="Dotspot on X" className="grid h-9 w-9 place-items-center rounded-full border border-neutral-300 text-neutral-600 hover:bg-white dark:border-neutral-700 dark:text-neutral-300 dark:hover:bg-neutral-800"><Twitter size={16} /></a>
-              <Link href="/contact" aria-label="Contact us" className="grid h-9 w-9 place-items-center rounded-full border border-neutral-300 text-neutral-600 hover:bg-white dark:border-neutral-700 dark:text-neutral-300 dark:hover:bg-neutral-800"><Mail size={16} /></Link>
+            <div className="mt-5">
+              <SocialRow />
+              <p className="mt-3 text-xs text-neutral-400">
+                <a className="font-medium hover:text-accent" href={SOCIAL_LINKS.x} target="_blank" rel="noopener noreferrer">X @dotsetxyz</a>
+                <span aria-hidden> · </span>
+                <a className="font-medium hover:text-accent" href={SOCIAL_LINKS.telegram} target="_blank" rel="noopener noreferrer">Telegram</a>
+                <span aria-hidden> · </span>
+                <a className="font-medium hover:text-accent" href={SOCIAL_LINKS.discord} target="_blank" rel="noopener noreferrer">Discord</a>
+              </p>
             </div>
             {lastSyncedAt && (
               <p className="mt-5 text-xs text-neutral-400">
@@ -47,7 +52,10 @@ export function Footer({ lastSyncedAt, demoMode }: { lastSyncedAt?: string | nul
               <li><Link className="hover:text-accent" href="/contact">Contact</Link></li>
               <li><Link className="hover:text-accent" href="/privacy">Privacy Policy</Link></li>
               <li><Link className="hover:text-accent" href="/terms">Terms of Service</Link></li>
-              <li><a className="hover:text-accent" href="https://github.com" target="_blank" rel="noopener noreferrer">Contribute on GitHub</a></li>
+              <li><a className="hover:text-accent" href="https://github.com/Kryptos69/dotspot" target="_blank" rel="noopener noreferrer">Contribute on GitHub</a></li>
+              <li><a className="hover:text-accent" href={SOCIAL_LINKS.x} target="_blank" rel="noopener noreferrer">Dotspot on X</a></li>
+              <li><a className="hover:text-accent" href={SOCIAL_LINKS.telegram} target="_blank" rel="noopener noreferrer">Telegram community</a></li>
+              <li><a className="hover:text-accent" href={SOCIAL_LINKS.discord} target="_blank" rel="noopener noreferrer">Discord community</a></li>
             </ul>
           </nav>
         </div>

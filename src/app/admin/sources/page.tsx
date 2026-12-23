@@ -14,7 +14,7 @@ export default function AdminSourcesPage() {
             <div className="flex items-start justify-between gap-3">
               <div>
                 <h2 className="font-semibold text-ink dark:text-white">{s.name}</h2>
-                <a href={s.homepage} target="_blank" rel="noopener noreferrer" className="text-xs text-accent hover:underline dark:text-blue-400">{s.homepage}</a>
+                <a href={s.homepage} target="_blank" rel="noopener noreferrer" className="text-xs text-accent hover:underline dark:text-emerald-400">{s.homepage}</a>
               </div>
               <Badge className={s.enabled ? "bg-emerald-50 text-emerald-700 ring-emerald-600/20 dark:bg-emerald-500/10 dark:text-emerald-300" : "bg-neutral-100 text-neutral-500 ring-neutral-500/20 dark:bg-neutral-800"}>{s.enabled ? "Enabled" : "Paused"}</Badge>
             </div>

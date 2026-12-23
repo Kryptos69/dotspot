@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import { StoreProvider } from "@/lib/store";
 import { Header, MobileBottomNav } from "@/components/Header";
@@ -9,6 +9,7 @@ import { formatDateTime } from "@/lib/deadlines";
 import { Info } from "lucide-react";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const instrument = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["italic", "normal"], variable: "--font-instrument", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
@@ -24,7 +25,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const { lastSyncedAt, demoMode } = await getOpportunities();
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${inter.variable} font-sans`}>
+      <body className={`${inter.variable} ${instrument.variable} font-sans`}>
         <script
           dangerouslySetInnerHTML={{
             __html: `try{var t=localStorage.getItem('dotspot.theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}`,

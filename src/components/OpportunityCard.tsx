@@ -43,14 +43,14 @@ export function OpportunityCard({ o }: { o: Opportunity }) {
         </button>
       </div>
 
-      <h3 className="relative z-10 mt-4 text-base font-semibold leading-snug text-ink group-hover:text-accent dark:text-white dark:group-hover:text-blue-300">
+      <h3 className="relative z-10 mt-4 text-base font-semibold leading-snug text-ink group-hover:text-accent dark:text-white dark:group-hover:text-emerald-300">
         <Link href={`/opportunities/${o.slug}`} className="relative z-10">{o.title}</Link>
       </h3>
       <p className="relative z-10 mt-1.5 line-clamp-2 text-sm leading-relaxed text-neutral-500 dark:text-neutral-400">{o.description}</p>
 
       <div className="relative z-10 mt-4 flex flex-wrap gap-1.5">
         <Badge className={meta.tone}>{meta.label}</Badge>
-        {o.verificationStatus === "verified" && <Badge className="bg-blue-50 text-blue-700 ring-blue-600/20 dark:bg-blue-500/10 dark:text-blue-300"><BadgeCheck size={12} /> Verified</Badge>}
+        {o.verificationStatus === "verified" && <Badge className="bg-emerald-50 text-emerald-700 ring-emerald-600/20 dark:bg-emerald-500/10 dark:text-emerald-300"><BadgeCheck size={12} /> Verified</Badge>}
         {o.beginnerFriendly && <Badge className="bg-emerald-50 text-emerald-700 ring-emerald-600/20 dark:bg-emerald-500/10 dark:text-emerald-300">Beginner friendly</Badge>}
         {o.ecosystems.slice(0, 2).map((e) => <Badge key={e} className="bg-neutral-100 text-neutral-600 ring-neutral-500/10 dark:bg-neutral-800 dark:text-neutral-300">{e}</Badge>)}
       </div>
@@ -69,7 +69,7 @@ export function OpportunityCard({ o }: { o: Opportunity }) {
         <div className="flex items-center justify-between">
           <dt className="flex items-center gap-1.5 text-neutral-400"><Clock size={14} /> Deadline</dt>
           <dd className="font-medium text-ink dark:text-white">
-            {o.applicationDeadline ? <>{formatDate(o.applicationDeadline)} <span className={status === "closed" ? "text-neutral-400" : "text-accent dark:text-blue-300"}>· {countdownLabel(o)}</span></> : "Rolling"}
+            {o.applicationDeadline ? <>{formatDate(o.applicationDeadline)} <span className={status === "closed" ? "text-neutral-400" : "text-accent dark:text-emerald-300"}>· {countdownLabel(o)}</span></> : "Rolling"}
           </dd>
         </div>
         <div className="flex items-center justify-between">

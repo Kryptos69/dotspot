@@ -8,14 +8,33 @@
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
 
-body { @apply bg-white text-ink antialiased dark:bg-[#101114] dark:text-neutral-100; font-feature-settings: "cv11", "ss01"; }
+body { @apply bg-white text-ink antialiased dark:bg-[#0A0B0D] dark:text-neutral-100; font-feature-settings: "cv11", "ss01"; }
 
-:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; border-radius: 4px; }
+:focus-visible { outline: 2px solid #00a86b; outline-offset: 2px; border-radius: 4px; }
 
-::selection { background: #2563eb; color: #fff; }
+::selection { background: #00e38d; color: #04150c; }
 
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Marquee pauses on hover so people can actually read/click an item */
+.marquee-track:hover .animate-marquee { animation-play-state: paused; }
+
+/* Subtle dot-grid used inside the dark hero panel */
+.dot-grid {
+  background-image: radial-gradient(rgba(255,255,255,.14) 1px, transparent 1px);
+  background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, black 30%, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, black 30%, transparent 75%);
+}
+
+/* Gradient word treatment (mint -> teal), used sparingly for one hero word */
+.text-gradient-mint {
+  background: linear-gradient(100deg, #00e38d 0%, #2dd4bf 55%, #00a86b 110%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}

@@ -49,8 +49,8 @@ export default function AdminModerationPage() {
               </div>
               <p className="mt-2 line-clamp-3 text-sm text-neutral-500">{s.description}</p>
               <dl className="mt-3 grid gap-1 text-sm sm:grid-cols-2">
-                <div><dt className="inline text-neutral-400">Source: </dt><dd className="inline"><a href={s.sourceUrl} target="_blank" rel="noopener noreferrer" className="break-all font-medium text-accent hover:underline dark:text-blue-400">{s.sourceUrl}</a></dd></div>
-                <div><dt className="inline text-neutral-400">Apply: </dt><dd className="inline"><a href={s.applicationUrl} target="_blank" rel="noopener noreferrer" className="break-all font-medium text-accent hover:underline dark:text-blue-400">{s.applicationUrl}</a></dd></div>
+                <div><dt className="inline text-neutral-400">Source: </dt><dd className="inline"><a href={s.sourceUrl} target="_blank" rel="noopener noreferrer" className="break-all font-medium text-accent hover:underline dark:text-emerald-400">{s.sourceUrl}</a></dd></div>
+                <div><dt className="inline text-neutral-400">Apply: </dt><dd className="inline"><a href={s.applicationUrl} target="_blank" rel="noopener noreferrer" className="break-all font-medium text-accent hover:underline dark:text-emerald-400">{s.applicationUrl}</a></dd></div>
                 <div><dt className="inline text-neutral-400">Deadline: </dt><dd className="inline font-medium text-ink dark:text-white">{formatDate(s.deadline)}</dd></div>
                 <div><dt className="inline text-neutral-400">Reward: </dt><dd className="inline font-medium text-ink dark:text-white">{s.reward || "Unspecified"}</dd></div>
               </dl>
