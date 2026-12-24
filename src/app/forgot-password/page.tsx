@@ -28,7 +28,7 @@ export default function ForgotPasswordPage() {
         <h1 className="text-2xl font-bold tracking-tight text-ink dark:text-white">Reset your password</h1>
         <p className="mt-1.5 text-sm text-neutral-500">We’ll email you a secure reset link{demoMode ? " (in demo mode this is simulated locally)" : ""}.</p>
         {state === "sent" ? (
-          <div className="mt-6 flex items-start gap-3 rounded-2xl bg-emerald-50 px-4 py-3.5 text-sm text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300" role="status">
+          <div className="mt-6 flex items-start gap-3 rounded-2xl bg-neutral-50 px-4 py-3.5 text-sm text-neutral-700 dark:bg-neutral-500/10 dark:text-neutral-300" role="status">
             <MailCheck size={18} className="mt-0.5 shrink-0" />
             <span>If an account exists for <strong>{email}</strong>, a reset link is on its way. <Link href="/login" className="font-semibold underline">Back to sign in →</Link></span>
           </div>

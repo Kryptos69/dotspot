@@ -43,7 +43,7 @@ export default function RecommendationsPage() {
         <h1 className="flex items-center gap-2 text-3xl font-bold tracking-tight text-ink dark:text-white"><Sparkles className="text-accent" size={26} /> For you</h1>
         <p className="mt-2 max-w-2xl text-neutral-500 dark:text-neutral-400">
           Ranked by your followed categories ({prefs.followedCategories.join(", ") || "none"}), ecosystems ({ecosystems.join(", ") || "any"}), skills ({skills.join(", ") || "any"}){prefs.remoteOnly ? ", remote-only" : ""}.{" "}
-          <Link href="/preferences" className="font-medium text-accent hover:underline dark:text-emerald-400">Tune your preferences →</Link>
+          <Link href="/preferences" className="font-medium text-accent hover:underline dark:text-neutral-400">Tune your preferences →</Link>
         </p>
         {loading ? <p className="py-16 text-center text-sm text-neutral-400" role="status">Building your feed…</p>
           : ranked.length ? <div className="mt-8"><OpportunityGrid items={ranked} /></div>

@@ -23,16 +23,16 @@ export default function NotificationsPage() {
       {!user && <p className="mt-4 rounded-xl bg-neutral-50 px-4 py-3 text-sm text-neutral-500 dark:bg-neutral-900">You’re browsing as a guest — <Link href="/login" className="font-medium text-accent">sign in</Link> to receive deadline reminders and new-listing alerts.</p>}
       <ul className="mt-6 space-y-3">
         {notifications.map((n) => (
-          <li key={n.id} className={cn("rounded-2xl border p-5 transition", n.read ? "border-neutral-200 dark:border-neutral-800" : "border-emerald-200 bg-emerald-50/50 dark:border-emerald-500/30 dark:bg-emerald-500/5")}>
+          <li key={n.id} className={cn("rounded-2xl border p-5 transition", n.read ? "border-neutral-200 dark:border-neutral-800" : "border-neutral-200 bg-neutral-50/50 dark:border-neutral-500/30 dark:bg-neutral-500/5")}>
             <div className="flex items-start justify-between gap-3">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wide text-accent dark:text-emerald-400">{KIND_LABEL[n.kind] ?? n.kind}{!n.read && " · New"}</p>
+                <p className="text-xs font-semibold uppercase tracking-wide text-accent dark:text-neutral-400">{KIND_LABEL[n.kind] ?? n.kind}{!n.read && " · New"}</p>
                 <p className="mt-1 font-semibold text-ink dark:text-white">{n.title}</p>
                 <p className="mt-0.5 text-sm text-neutral-500 dark:text-neutral-400">{n.body}</p>
                 <p className="mt-1.5 text-xs text-neutral-400">{formatDateTime(n.createdAt)}</p>
               </div>
               <div className="flex shrink-0 flex-col items-end gap-2">
-                {n.href && <Link href={n.href} onClick={() => markRead(n.id)} className="text-sm font-medium text-accent hover:underline dark:text-emerald-400">View →</Link>}
+                {n.href && <Link href={n.href} onClick={() => markRead(n.id)} className="text-sm font-medium text-accent hover:underline dark:text-neutral-400">View →</Link>}
                 {!n.read && <button onClick={() => markRead(n.id)} className="text-xs font-medium text-neutral-500 hover:text-accent">Mark read</button>}
               </div>
             </div>
@@ -40,7 +40,7 @@ export default function NotificationsPage() {
         ))}
         {notifications.length === 0 && <li className="rounded-2xl border border-dashed border-neutral-300 px-6 py-14 text-center text-sm text-neutral-500 dark:border-neutral-700">No notifications yet. Save an opportunity or follow a category to get started.</li>}
       </ul>
-      <p className="mt-6 text-center text-sm"><Link href="/preferences" className="font-medium text-accent hover:underline dark:text-emerald-400">Manage notification preferences →</Link></p>
+      <p className="mt-6 text-center text-sm"><Link href="/preferences" className="font-medium text-accent hover:underline dark:text-neutral-400">Manage notification preferences →</Link></p>
     </div>
   );
 }

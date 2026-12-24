@@ -43,7 +43,7 @@ export default function AdminSyncLogsPage() {
               {reports.map((r) => (
                 <tr key={r.source} className="border-b border-neutral-100 last:border-0 dark:border-neutral-900">
                   <td className="px-4 py-3 font-medium text-ink dark:text-white">{r.source}</td>
-                  <td className="px-4 py-3"><span className={cn("rounded-full px-2 py-0.5 text-xs font-medium", r.success ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300" : "bg-red-50 text-red-700 dark:bg-red-500/10 dark:text-red-300")}>{r.success ? "Success" : "Failed"}</span></td>
+                  <td className="px-4 py-3"><span className={cn("rounded-full px-2 py-0.5 text-xs font-medium", r.success ? "bg-neutral-50 text-neutral-700 dark:bg-neutral-500/10 dark:text-neutral-300" : "bg-red-50 text-red-700 dark:bg-red-500/10 dark:text-red-300")}>{r.success ? "Success" : "Failed"}</span></td>
                   <td className="px-4 py-3">{r.discovered}</td><td className="px-4 py-3">{r.updated}</td><td className="px-4 py-3">{r.rejected}</td>
                   <td className="px-4 py-3">{r.durationMs}ms</td><td className="px-4 py-3">{formatDateTime(r.attemptedAt)}</td>
                   <td className="max-w-[260px] px-4 py-3 text-xs text-red-600 dark:text-red-300">{r.error || "—"}</td>

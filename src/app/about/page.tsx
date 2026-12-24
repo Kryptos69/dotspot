@@ -19,7 +19,7 @@ export default async function AboutPage() {
   ];
   return (
     <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6">
-      <p className="text-sm font-semibold uppercase tracking-wide text-accent dark:text-emerald-400">About Dotspot</p>
+      <p className="text-sm font-semibold uppercase tracking-wide text-accent dark:text-neutral-400">About Dotspot</p>
       <h1 className="mt-2 text-4xl font-bold tracking-tight text-ink dark:text-white sm:text-5xl">Everything worth building for, in one place.</h1>
       <p className="mt-5 text-lg leading-relaxed text-neutral-500 dark:text-neutral-400">
         Web3 opportunities are scattered across dozens of sites, X posts, Telegram groups and GitHub repos. Dotspot aggregates, organises and verifies them — so developers, students, founders, designers and researchers can spend their time building, not hunting.
@@ -29,7 +29,7 @@ export default async function AboutPage() {
       <div className="mt-10 space-y-4">
         {features.map((f) => (
           <div key={f.title} className="flex gap-4 rounded-3xl border border-neutral-200 p-6 dark:border-neutral-800">
-            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-emerald-50 text-accent dark:bg-emerald-500/10 dark:text-emerald-300"><f.icon size={20} /></span>
+            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-neutral-50 text-accent dark:bg-neutral-500/10 dark:text-neutral-300"><f.icon size={20} /></span>
             <div>
               <h2 className="font-semibold text-ink dark:text-white">{f.title}</h2>
               <p className="mt-1 text-sm leading-relaxed text-neutral-500 dark:text-neutral-400">{f.body}</p>

@@ -55,10 +55,10 @@ export default async function OpportunityDetailPage({ params }: { params: Promis
       <header className="mt-6">
         <div className="flex flex-wrap items-center gap-2">
           <Badge className={meta.tone}>{meta.label}</Badge>
-          {o.verificationStatus === "verified" && <Badge className="bg-emerald-50 text-emerald-700 ring-emerald-600/20 dark:bg-emerald-500/10 dark:text-emerald-300"><BadgeCheck size={12} /> Verified source</Badge>}
+          {o.verificationStatus === "verified" && <Badge className="bg-neutral-50 text-neutral-700 ring-neutral-600/20 dark:bg-neutral-500/10 dark:text-neutral-300"><BadgeCheck size={12} /> Verified source</Badge>}
           {o.verificationStatus === "under_verification" && <Badge className="bg-amber-50 text-amber-700 ring-amber-600/20 dark:bg-amber-500/10 dark:text-amber-300">Under verification</Badge>}
           {o.verificationStatus === "stale" && <Badge className="bg-neutral-100 text-neutral-500 ring-neutral-500/20 dark:bg-neutral-800 dark:text-neutral-300">Source stale — re-checking</Badge>}
-          {o.beginnerFriendly && <Badge className="bg-emerald-50 text-emerald-700 ring-emerald-600/20 dark:bg-emerald-500/10 dark:text-emerald-300">Beginner friendly</Badge>}
+          {o.beginnerFriendly && <Badge className="bg-neutral-50 text-neutral-700 ring-neutral-600/20 dark:bg-neutral-500/10 dark:text-neutral-300">Beginner friendly</Badge>}
           <span className="flex items-center gap-1.5 text-sm text-neutral-500 dark:text-neutral-400"><CategoryIcon slug={o.category} size={15} /> {cat?.label}</span>
         </div>
         <h1 className="mt-4 text-3xl font-bold leading-tight tracking-tight text-ink dark:text-white sm:text-4xl">{o.title}</h1>
@@ -74,7 +74,7 @@ export default async function OpportunityDetailPage({ params }: { params: Promis
             <span className="inline-flex items-center gap-2 rounded-full bg-neutral-200 px-6 py-3 text-sm font-semibold text-neutral-500 dark:bg-neutral-800 dark:text-neutral-400"><Clock size={15} /> Applications closed</span>
           )}
           <SaveButton slug={o.slug} title={o.title} />
-          <a href={o.sourceUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline dark:text-emerald-400">View original source <ExternalLink size={13} /></a>
+          <a href={o.sourceUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline dark:text-neutral-400">View original source <ExternalLink size={13} /></a>
         </div>
         <p className="mt-3 flex items-start gap-1.5 text-xs text-neutral-400"><ShieldAlert size={13} className="mt-0.5 shrink-0" /> Dotspot never asks for wallet connections or seed phrases. Verify pay and terms on the official page before applying.</p>
       </header>
@@ -96,14 +96,14 @@ export default async function OpportunityDetailPage({ params }: { params: Promis
               <>
                 <h3 className="mt-6 text-sm font-semibold text-ink dark:text-white">Ecosystems</h3>
                 <div className="mt-2 flex flex-wrap gap-2">
-                  {o.ecosystems.map((s) => <Badge key={s} className="bg-emerald-50 text-emerald-700 ring-emerald-600/20 dark:bg-emerald-500/10 dark:text-emerald-300">{s}</Badge>)}
+                  {o.ecosystems.map((s) => <Badge key={s} className="bg-neutral-50 text-neutral-700 ring-neutral-600/20 dark:bg-neutral-500/10 dark:text-neutral-300">{s}</Badge>)}
                 </div>
               </>
             )}
           </section>
 
           <section className="rounded-2xl border border-neutral-200 p-6 dark:border-neutral-800" aria-label="Verification">
-            <h2 className="flex items-center gap-2 text-lg font-semibold text-ink dark:text-white"><CheckCircle2 size={18} className="text-emerald-600" /> Verification &amp; source</h2>
+            <h2 className="flex items-center gap-2 text-lg font-semibold text-ink dark:text-white"><CheckCircle2 size={18} className="text-neutral-600" /> Verification &amp; source</h2>
             <dl className="mt-4 space-y-2.5 text-sm">
               <div className="flex justify-between gap-4"><dt className="text-neutral-400">Verification status</dt><dd className="font-medium capitalize text-ink dark:text-white">{o.verificationStatus.replace("_", " ")}</dd></div>
               <div className="flex justify-between gap-4"><dt className="text-neutral-400">Last verified</dt><dd className="font-medium text-ink dark:text-white">{formatDateTime(o.lastVerifiedAt)}</dd></div>
@@ -125,7 +125,7 @@ export default async function OpportunityDetailPage({ params }: { params: Promis
               <div><dt className="flex items-center gap-1.5 text-neutral-400"><MapPin size={13} /> Location</dt><dd className="mt-0.5 font-medium text-ink dark:text-white">{o.locationLabel} · <span className="capitalize">{o.locationType}</span></dd></div>
               <div><dt className="flex items-center gap-1.5 text-neutral-400"><Globe2 size={13} /> Eligibility</dt><dd className="mt-0.5 font-medium text-ink dark:text-white">{o.countries.includes("Worldwide") ? "Worldwide" : o.countries.join(", ")}</dd></div>
               <div><dt className="flex items-center gap-1.5 text-neutral-400"><CalendarDays size={13} /> Applications open</dt><dd className="mt-0.5 font-medium text-ink dark:text-white">{formatDate(o.applicationStart)}</dd></div>
-              <div><dt className="flex items-center gap-1.5 text-neutral-400"><Clock size={13} /> Deadline</dt><dd className="mt-0.5 font-medium text-ink dark:text-white">{o.applicationDeadline ? <>{formatDateTime(o.applicationDeadline)} <span className="text-accent dark:text-emerald-300">({countdownLabel(o)})</span></> : "Rolling / no fixed deadline"}</dd></div>
+              <div><dt className="flex items-center gap-1.5 text-neutral-400"><Clock size={13} /> Deadline</dt><dd className="mt-0.5 font-medium text-ink dark:text-white">{o.applicationDeadline ? <>{formatDateTime(o.applicationDeadline)} <span className="text-accent dark:text-neutral-300">({countdownLabel(o)})</span></> : "Rolling / no fixed deadline"}</dd></div>
               {(o.eventStart || o.eventEnd) && <div><dt className="text-neutral-400">Event dates</dt><dd className="mt-0.5 font-medium text-ink dark:text-white">{formatDate(o.eventStart)}{o.eventEnd ? ` – ${formatDate(o.eventEnd)}` : ""}</dd></div>}
               <div><dt className="text-neutral-400">Experience</dt><dd className="mt-0.5 font-medium capitalize text-ink dark:text-white">{o.experienceLevel === "any" ? "Any level" : o.experienceLevel}</dd></div>
             </dl>

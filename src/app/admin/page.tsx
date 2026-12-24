@@ -40,10 +40,10 @@ export default async function AdminDashboardPage() {
         <div className="rounded-2xl border border-neutral-200 p-5 dark:border-neutral-800">
           <h2 className="font-semibold text-ink dark:text-white">Quick actions</h2>
           <ul className="mt-3 space-y-2 text-sm">
-            <li><Link className="font-medium text-accent hover:underline dark:text-emerald-400" href="/admin/sync-logs">Trigger / inspect syncs →</Link></li>
-            <li><Link className="font-medium text-accent hover:underline dark:text-emerald-400" href="/admin/moderation">Review submission queue →</Link></li>
-            <li><Link className="font-medium text-accent hover:underline dark:text-emerald-400" href="/admin/reports">Review user reports →</Link></li>
-            <li><Link className="font-medium text-accent hover:underline dark:text-emerald-400" href="/admin/sources">Manage sources →</Link></li>
+            <li><Link className="font-medium text-accent hover:underline dark:text-neutral-400" href="/admin/sync-logs">Trigger / inspect syncs →</Link></li>
+            <li><Link className="font-medium text-accent hover:underline dark:text-neutral-400" href="/admin/moderation">Review submission queue →</Link></li>
+            <li><Link className="font-medium text-accent hover:underline dark:text-neutral-400" href="/admin/reports">Review user reports →</Link></li>
+            <li><Link className="font-medium text-accent hover:underline dark:text-neutral-400" href="/admin/sources">Manage sources →</Link></li>
           </ul>
         </div>
         <div className="rounded-2xl border border-neutral-200 p-5 dark:border-neutral-800">

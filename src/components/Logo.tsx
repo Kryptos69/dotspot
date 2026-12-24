@@ -1,15 +1,20 @@
 import Link from "next/link";
 
+/** Dotspot mark: a bold ring (the “spot”) with a satellite dot — drawn in currentColor. */
+export function LogoMark({ size = 30, className }: { size?: number; className?: string }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 64 64" fill="none" className={className} aria-hidden>
+      <circle cx="48" cy="14" r="7.5" fill="currentColor" />
+      <circle cx="27" cy="39" r="13" stroke="currentColor" strokeWidth="10" />
+    </svg>
+  );
+}
+
 export function Logo({ compact = false }: { compact?: boolean }) {
   return (
-    <Link href="/" className="flex items-center gap-2.5" aria-label="Dotspot home">
-      <span className="relative grid h-9 w-9 place-items-center rounded-[10px] bg-ink dark:bg-white" aria-hidden>
-        {/* Geometric mark: one strong dot, one supporting dot-row — "spot" + constellation */}
-        <span className="absolute left-[9px] top-[9px] h-2 w-2 rounded-full bg-white dark:bg-ink" />
-        <span className="absolute bottom-[9px] right-[9px] h-1.5 w-1.5 rounded-full bg-accent" />
-        <span className="absolute bottom-[9px] left-[9px] h-1 w-1 rounded-full bg-white/60 dark:bg-ink/40" />
-      </span>
-      {!compact && <span className="text-lg font-semibold tracking-tight text-ink dark:text-white">Dotspot</span>}
+    <Link href="/" className="flex items-center gap-2 text-ink dark:text-white" aria-label="Dotspot home">
+      <LogoMark size={29} />
+      {!compact && <span className="text-[17px] font-semibold tracking-[-0.02em]">Dotspot</span>}
     </Link>
   );
 }

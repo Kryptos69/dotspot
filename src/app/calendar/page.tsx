@@ -39,7 +39,7 @@ export default function CalendarPage() {
   const upcoming = events.filter((e) => e.date.getTime() >= new Date(today.getFullYear(), today.getMonth(), today.getDate()).getTime()).slice(0, 10);
   const monthLabel = new Intl.DateTimeFormat(undefined, { month: "long", year: "numeric" }).format(cursor);
   const kindStyles: Record<CalEvent["kind"], string> = {
-    deadline: "bg-red-500", event: "bg-accent", opens: "bg-emerald-500",
+    deadline: "bg-red-500", event: "bg-accent", opens: "bg-neutral-500",
   };
 
   return (
@@ -50,14 +50,14 @@ export default function CalendarPage() {
           <p className="mt-1 max-w-xl text-sm text-neutral-500 dark:text-neutral-400">Application deadlines, opening dates and event starts — shown in your local timezone. Times are stored in UTC.</p>
         </div>
         <label className="flex items-center gap-2 text-sm text-neutral-600 dark:text-neutral-300">
-          <input type="checkbox" checked={savedOnly} onChange={(e) => setSavedOnly(e.target.checked)} className="h-4 w-4 accent-[#00A86B]" /> Saved only
+          <input type="checkbox" checked={savedOnly} onChange={(e) => setSavedOnly(e.target.checked)} className="h-4 w-4 accent-[#111111]" /> Saved only
         </label>
       </div>
 
       <div className="mt-4 flex flex-wrap gap-4 text-xs text-neutral-500">
         <span className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-red-500" /> Deadline</span>
-        <span className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-[#00A86B]" /> Event start</span>
-        <span className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-emerald-500" /> Applications open</span>
+        <span className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-[#111111]" /> Event start</span>
+        <span className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-neutral-500" /> Applications open</span>
       </div>
 
       <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_340px]">
@@ -79,7 +79,7 @@ export default function CalendarPage() {
               const dayEvents = byDay(day);
               const isToday = day === today.getDate() && month === today.getMonth() && year === today.getFullYear();
               return (
-                <div key={day} className={cn("min-h-[76px] rounded-xl border p-1.5", isToday ? "border-accent bg-emerald-50 dark:bg-emerald-500/10" : "border-neutral-100 dark:border-neutral-800")}>
+                <div key={day} className={cn("min-h-[76px] rounded-xl border p-1.5", isToday ? "border-accent bg-neutral-50 dark:bg-neutral-500/10" : "border-neutral-100 dark:border-neutral-800")}>
                   <p className={cn("text-xs font-semibold", isToday ? "text-accent" : "text-neutral-500 dark:text-neutral-400")}>{day}</p>
                   <div className="mt-1 space-y-1">
                     {dayEvents.slice(0, 3).map((e, j) => (

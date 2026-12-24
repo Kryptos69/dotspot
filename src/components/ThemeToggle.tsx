@@ -18,7 +18,7 @@ export function ThemeToggle() {
     localStorage.setItem("dotspot.theme", next ? "dark" : "light");
   };
   return (
-    <button onClick={toggle} aria-label={dark ? "Switch to light theme" : "Switch to dark theme"} className="grid h-10 w-10 place-items-center rounded-full text-neutral-600 transition hover:bg-neutral-100 dark:text-neutral-300 dark:hover:bg-neutral-800">
+    <button onClick={toggle} aria-label={dark ? "Switch to light theme" : "Switch to dark theme"} className="grid h-9 w-9 place-items-center rounded-full text-neutral-500 transition hover:bg-neutral-100 hover:text-ink dark:text-neutral-400 dark:hover:bg-white/10 dark:hover:text-white">
       {dark ? <Sun size={18} /> : <Moon size={18} />}
     </button>
   );

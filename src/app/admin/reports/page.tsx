@@ -23,11 +23,11 @@ export default function AdminReportsPage() {
             <li key={r.id} className="rounded-2xl border border-neutral-200 p-5 dark:border-neutral-800">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
-                  <p className="font-medium text-ink dark:text-white">{LABEL[r.type] ?? r.type} — <Link href={`/opportunities/${r.opportunitySlug}`} className="text-accent hover:underline dark:text-emerald-400">{r.opportunityTitle}</Link></p>
+                  <p className="font-medium text-ink dark:text-white">{LABEL[r.type] ?? r.type} — <Link href={`/opportunities/${r.opportunitySlug}`} className="text-accent hover:underline dark:text-neutral-400">{r.opportunityTitle}</Link></p>
                   <p className="mt-1 text-sm text-neutral-500">{r.detail}</p>
                   <p className="mt-1 text-xs text-neutral-400">{formatDateTime(r.createdAt)}</p>
                 </div>
-                <span className={cn("rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset capitalize", r.status === "open" ? "bg-amber-50 text-amber-700 ring-amber-600/20 dark:bg-amber-500/10 dark:text-amber-300" : r.status === "resolved" ? "bg-emerald-50 text-emerald-700 ring-emerald-600/20 dark:bg-emerald-500/10 dark:text-emerald-300" : "bg-neutral-100 text-neutral-500 ring-neutral-500/20 dark:bg-neutral-800")}>{r.status}</span>
+                <span className={cn("rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset capitalize", r.status === "open" ? "bg-amber-50 text-amber-700 ring-amber-600/20 dark:bg-amber-500/10 dark:text-amber-300" : r.status === "resolved" ? "bg-neutral-50 text-neutral-700 ring-neutral-600/20 dark:bg-neutral-500/10 dark:text-neutral-300" : "bg-neutral-100 text-neutral-500 ring-neutral-500/20 dark:bg-neutral-800")}>{r.status}</span>
               </div>
               {r.status === "open" && (
                 <div className="mt-3 flex gap-2">

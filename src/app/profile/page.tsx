@@ -76,9 +76,9 @@ export default function ProfilePage() {
           </div>
           <label className="flex items-center justify-between gap-4 rounded-2xl bg-neutral-50 px-4 py-3 text-sm dark:bg-neutral-800/60">
             <span><strong className="block text-ink dark:text-white">Remote only</strong><span className="text-xs text-neutral-500">Recommendations prioritise remote opportunities.</span></span>
-            <input type="checkbox" checked={user.remoteOnly} onChange={(e) => updateUser({ remoteOnly: e.target.checked })} className="h-5 w-5 accent-[#00A86B]" aria-label="Remote only" />
+            <input type="checkbox" checked={user.remoteOnly} onChange={(e) => updateUser({ remoteOnly: e.target.checked })} className="h-5 w-5 accent-[#111111]" aria-label="Remote only" />
           </label>
-          {msg && <p role="status" className="rounded-xl bg-emerald-50 px-4 py-2.5 text-sm text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300">{msg}</p>}
+          {msg && <p role="status" className="rounded-xl bg-neutral-50 px-4 py-2.5 text-sm text-neutral-700 dark:bg-neutral-500/10 dark:text-neutral-300">{msg}</p>}
           <div className="flex flex-wrap gap-3">
             <Button type="submit">Save profile</Button>
             <Button type="button" variant="secondary" onClick={() => { setPrefs({ ...prefs, ecosystems: user.ecosystems, skills: user.skills, country: user.country || "", remoteOnly: user.remoteOnly, experienceLevel: user.experienceLevel }); setMsg("Preferences synced to your discovery feed."); }}>Sync to preferences</Button>

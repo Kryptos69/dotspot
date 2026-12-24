@@ -54,13 +54,32 @@ export function ListingExplorer({ opportunities, initialCategory, lockCategory =
           </label>
         </div>
 
+        {/* Quick filters — one tap, all state in the URL */}
+        <div className="no-scrollbar mb-5 flex gap-2 overflow-x-auto pb-1" aria-label="Quick filters">
+          {[
+            { label: "Open now", active: filters.status === "open-now", apply: () => set({ status: filters.status === "open-now" ? "all" : "open-now" }) },
+            { label: "Closing in 3 days", active: filters.closingWithinDays === 3, apply: () => set({ closingWithinDays: filters.closingWithinDays === 3 ? null : 3 }) },
+            { label: "Closing this week", active: filters.closingWithinDays === 7, apply: () => set({ closingWithinDays: filters.closingWithinDays === 7 ? null : 7 }) },
+            { label: "Remote worldwide", active: filters.remoteWorldwide, apply: () => set({ remoteWorldwide: !filters.remoteWorldwide }) },
+            { label: "Beginner friendly", active: filters.beginnerOnly, apply: () => set({ beginnerOnly: !filters.beginnerOnly }) },
+            { label: "Paid", active: filters.paidOnly, apply: () => set({ paidOnly: !filters.paidOnly }) },
+            { label: "Newly added", active: filters.onlyNew, apply: () => set({ onlyNew: !filters.onlyNew }) },
+            { label: "Highest reward", active: filters.sort === "reward", apply: () => set({ sort: filters.sort === "reward" ? "newest" : "reward" }) },
+          ].map((chip) => (
+            <button key={chip.label} type="button" onClick={chip.apply} aria-pressed={chip.active}
+              className={`shrink-0 rounded-full border px-3.5 py-1.5 text-[13px] transition-all duration-200 active:scale-95 ${chip.active ? "border-black bg-black font-medium text-white dark:border-white dark:bg-white dark:text-black" : "border-black/10 text-neutral-600 hover:border-black/30 hover:text-ink dark:border-white/15 dark:text-neutral-300 dark:hover:border-white/40 dark:hover:text-white"}`}>
+              {chip.label}
+            </button>
+          ))}
+        </div>
+
         <p className="mb-5 text-sm text-neutral-500 dark:text-neutral-400" role="status">
           <strong className="text-ink dark:text-white">{results.length}</strong> {results.length === 1 ? "opportunity" : "opportunities"} found
           {filters.q && <> for “<span className="font-medium text-ink dark:text-white">{filters.q}</span>”</>}
         </p>
 
         {results.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-neutral-300 px-6 py-16 text-center dark:border-neutral-700">
+          <div className="px-6 py-16 text-center">
             <SearchX size={32} className="mx-auto text-neutral-300 dark:text-neutral-600" />
             <h2 className="mt-4 text-lg font-semibold text-ink dark:text-white">No opportunities match your filters</h2>
             <p className="mx-auto mt-1 max-w-sm text-sm text-neutral-500">Try removing a filter or broadening your search. New listings are added by automatically every sync.</p>

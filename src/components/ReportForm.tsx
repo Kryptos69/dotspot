@@ -21,7 +21,7 @@ export function ReportForm({ slug, title }: { slug: string; title: string }) {
   const [detail, setDetail] = useState("");
   const [done, setDone] = useState(false);
 
-  if (done) return <p className="rounded-xl bg-emerald-50 px-4 py-3 text-sm text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300" role="status">Thanks — your report was sent to the moderation queue.</p>;
+  if (done) return <p className="rounded-xl bg-neutral-50 px-4 py-3 text-sm text-neutral-700 dark:bg-neutral-500/10 dark:text-neutral-300" role="status">Thanks — your report was sent to the moderation queue.</p>;
   if (!open) return (
     <button onClick={() => setOpen(true)} className="flex items-center gap-1.5 text-sm font-medium text-neutral-500 hover:text-red-600 dark:text-neutral-400">
       <Flag size={14} /> Report an issue

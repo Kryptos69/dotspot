@@ -4,6 +4,7 @@ import "./globals.css";
 import { StoreProvider } from "@/lib/store";
 import { Header, MobileBottomNav } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { BackToTop } from "@/components/ui-elements/BackToTop";
 import { getOpportunities } from "@/lib/data";
 import { formatDateTime } from "@/lib/deadlines";
 import { Info } from "lucide-react";
@@ -43,6 +44,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           )}
           <main id="main" className="pb-20 lg:pb-0">{children}</main>
           <Footer lastSyncedAt={lastSyncedAt} demoMode={demoMode} />
+          <BackToTop />
           <MobileBottomNav />
         </StoreProvider>
       </body>

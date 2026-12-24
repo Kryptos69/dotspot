@@ -27,7 +27,7 @@ export default function AdminSettingsPage() {
             <option value="trusted">Auto-publish trusted contributors only</option>
           </Select>
         </Field>
-        {msg && <p role="status" className="rounded-xl bg-emerald-50 px-4 py-2.5 text-sm text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300">{msg}</p>}
+        {msg && <p role="status" className="rounded-xl bg-neutral-50 px-4 py-2.5 text-sm text-neutral-700 dark:bg-neutral-500/10 dark:text-neutral-300">{msg}</p>}
         <Button type="submit">Save settings</Button>
       </form>
       <p className="mt-4 text-xs leading-relaxed text-neutral-400">Environment variables (NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY, CRON_SECRET) are managed in Vercel → Settings → Environment Variables and are never editable from the browser.</p>

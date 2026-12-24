@@ -30,7 +30,7 @@ export function SocialRow({ className, dark = false }: { className?: string; dar
       {ITEMS.map((i) => (
         <a key={i.label} href={i.href} target="_blank" rel="noopener noreferrer" aria-label={i.label}
           className={cn("grid h-9 w-9 place-items-center rounded-full border transition hover:-translate-y-0.5",
-            dark ? "border-white/15 bg-white/5 text-neutral-300 hover:border-mint hover:text-mint" : "border-neutral-300 text-neutral-600 hover:border-accent hover:text-accent dark:border-neutral-700 dark:text-neutral-300 dark:hover:text-mint")}>
+            dark ? "border-white/15 bg-white/5 text-neutral-300 hover:border-white hover:text-white" : "border-neutral-300 text-neutral-600 hover:border-accent hover:text-accent dark:border-neutral-700 dark:text-neutral-300 dark:hover:text-white")}>
           {i.render(15)}
         </a>
       ))}
@@ -44,7 +44,7 @@ export function SocialPills({ className }: { className?: string }) {
     <div className={cn("flex flex-wrap items-center justify-center gap-2.5", className)}>
       {ITEMS.slice(0, 3).map((i) => (
         <a key={i.label} href={i.href} target="_blank" rel="noopener noreferrer" aria-label={i.label}
-          className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm font-medium text-white backdrop-blur transition hover:-translate-y-0.5 hover:border-mint/60 hover:bg-white/10 hover:text-mint">
+          className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm font-medium text-white backdrop-blur transition hover:-translate-y-0.5 hover:border-white/60 hover:bg-white/10 hover:text-white">
           {i.render(15)} {i.short}
         </a>
       ))}

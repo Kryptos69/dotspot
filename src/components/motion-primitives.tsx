@@ -26,8 +26,8 @@ export function HeroLine({ children, delay = 0, className }: { children: ReactNo
   return (
     <motion.span
       className={className}
-      initial={reduce ? false : { opacity: 0, y: 34, filter: "blur(6px)" }}
-      animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+      initial={reduce ? false : { opacity: 0, y: 34 }}
+      animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.85, delay, ease: EASE }}
       style={{ display: "block" }}
     >

@@ -51,7 +51,7 @@ export default function SubmitPage() {
   if (done) {
     return (
       <div className="mx-auto max-w-xl px-4 py-20 text-center">
-        <CheckCircle2 size={44} className="mx-auto text-emerald-600" />
+        <CheckCircle2 size={44} className="mx-auto text-neutral-600" />
         <h1 className="mt-4 text-2xl font-bold text-ink dark:text-white">Submission received</h1>
         <p className="mt-2 text-sm leading-relaxed text-neutral-500">“<strong className="text-ink dark:text-white">{done.title}</strong>” is in the moderation queue. We check the official source, link and deadline before publishing — unreviewed submissions never go live automatically.</p>
         <div className="mt-6 flex justify-center gap-3">

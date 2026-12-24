@@ -63,11 +63,11 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
         <div className="mt-4 flex items-center justify-between text-sm">
           {mode === "login" ? (
             <>
-              <Link href="/forgot-password" className="font-medium text-accent hover:underline dark:text-emerald-400">Forgot password?</Link>
-              <span className="text-neutral-500">New here? <Link href="/signup" className="font-medium text-accent hover:underline dark:text-emerald-400">Sign up</Link></span>
+              <Link href="/forgot-password" className="font-medium text-accent hover:underline dark:text-neutral-400">Forgot password?</Link>
+              <span className="text-neutral-500">New here? <Link href="/signup" className="font-medium text-accent hover:underline dark:text-neutral-400">Sign up</Link></span>
             </>
           ) : (
-            <span className="text-neutral-500">Already have an account? <Link href="/login" className="font-medium text-accent hover:underline dark:text-emerald-400">Sign in</Link></span>
+            <span className="text-neutral-500">Already have an account? <Link href="/login" className="font-medium text-accent hover:underline dark:text-neutral-400">Sign in</Link></span>
           )}
         </div>
 

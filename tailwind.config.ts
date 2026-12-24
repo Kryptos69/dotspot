@@ -10,14 +10,14 @@ const config: Config = {
       },
       colors: {
         ink: "#07090B",
-        // Emerald-mint accent inspired by the reference video: readable on light, vivid on black.
-        accent: { DEFAULT: "#00A86B", bright: "#00E38D", dark: "#04794B" },
-        mint: "#00E38D",
+        // Strict black / white / gray theme. Accent = ink on light surfaces, paper on dark.
+        accent: { DEFAULT: "#111111", bright: "#FFFFFF", dark: "#000000" },
+        mint: "#FFFFFF",
         surface: { light: "#FFFFFF", dark: "#141519" },
       },
       boxShadow: {
         card: "0 1px 2px rgba(16,24,40,.06), 0 8px 24px -12px rgba(16,24,40,.12)",
-        glow: "0 0 0 1px rgba(0,227,141,.35), 0 12px 40px -8px rgba(0,227,141,.45)",
+        glow: "0 0 0 1px rgba(255,255,255,.25), 0 12px 40px -12px rgba(0,0,0,.55)",
       },
       animation: {
         marquee: "marquee 32s linear infinite",

@@ -46,14 +46,14 @@ export function Field({ label, error, children, hint }: { label: string; error?:
 
 export function SectionHeading({ title, subtitle, href, linkLabel }: { title: string; subtitle?: string; href?: string; linkLabel?: string }) {
   return (
-    <div className="mb-6 flex items-end justify-between gap-4">
+    <div className="mb-2 flex items-end justify-between gap-4">
       <div>
-        <h2 className="text-2xl font-semibold tracking-tight text-ink dark:text-white sm:text-3xl">{title}</h2>
-        {subtitle && <p className="mt-1 text-sm text-neutral-500 dark:text-neutral-400">{subtitle}</p>}
+        <h2 className="text-[26px] font-medium leading-tight tracking-[-0.02em] text-ink dark:text-white sm:text-[34px]">{title}</h2>
+        {subtitle && <p className="mt-1.5 text-sm text-neutral-500 dark:text-neutral-400">{subtitle}</p>}
       </div>
       {href && (
-        <a href={href} className="shrink-0 text-sm font-medium text-accent hover:underline dark:text-emerald-400">
-          {linkLabel || "View all"} →
+        <a href={href} className="group inline-flex shrink-0 items-center gap-1 text-[13px] font-medium text-neutral-500 transition hover:text-ink dark:text-neutral-400 dark:hover:text-white">
+          {linkLabel || "View all"} <span aria-hidden className="transition-transform group-hover:translate-x-0.5">→</span>
         </a>
       )}
     </div>

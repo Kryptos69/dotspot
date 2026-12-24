@@ -21,7 +21,7 @@ export default function ContactPage() {
   if (sent) {
     return (
       <div className="mx-auto max-w-xl px-4 py-20 text-center">
-        <MailCheck size={44} className="mx-auto text-emerald-600" />
+        <MailCheck size={44} className="mx-auto text-neutral-600" />
         <h1 className="mt-4 text-2xl font-bold text-ink dark:text-white">Message received</h1>
         <p className="mt-2 text-sm text-neutral-500">Thanks, {sent.name.split(" ")[0]} — we’ll reply to <strong className="text-ink dark:text-white">{sent.email}</strong> within a couple of business days. For urgent scam reports, please also use the “Report an issue” action on the listing itself.</p>
       </div>

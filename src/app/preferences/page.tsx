@@ -79,7 +79,7 @@ export default function PreferencesPage() {
             <Switch label="Weekly email digest" desc="Off by default. Only sent after explicit opt-in via a configured provider." checked={draft.notifications.emailDigest} onChange={(v) => setDraft({ ...draft, notifications: { ...draft.notifications, emailDigest: v } })} />
           </section>
 
-          {msg && <p role="status" className="rounded-xl bg-emerald-50 px-4 py-2.5 text-sm text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300">{msg}</p>}
+          {msg && <p role="status" className="rounded-xl bg-neutral-50 px-4 py-2.5 text-sm text-neutral-700 dark:bg-neutral-500/10 dark:text-neutral-300">{msg}</p>}
           <div className="flex flex-wrap gap-3">
             <Button type="submit">Save preferences</Button>
             <Link href="/recommendations" className="inline-flex items-center rounded-full px-4 py-2.5 text-sm font-medium text-accent hover:underline">See your feed →</Link>

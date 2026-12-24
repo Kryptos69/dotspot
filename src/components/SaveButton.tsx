@@ -9,7 +9,7 @@ export function SaveButton({ slug, title, className }: { slug: string; title: st
   return (
     <button onClick={() => toggleSaved(slug)} aria-pressed={isSaved} aria-label={`${isSaved ? "Remove" : "Save"} ${title}`}
       className={cn("inline-flex items-center gap-2 rounded-full border px-5 py-3 text-sm font-medium transition",
-        isSaved ? "border-accent bg-emerald-50 text-accent dark:bg-emerald-500/10 dark:text-emerald-300" : "border-neutral-300 text-ink hover:border-accent dark:border-neutral-700 dark:text-white",
+        isSaved ? "border-accent bg-neutral-50 text-accent dark:bg-neutral-500/10 dark:text-neutral-300" : "border-neutral-300 text-ink hover:border-accent dark:border-neutral-700 dark:text-white",
         className)}>
       <Bookmark size={16} fill={isSaved ? "currentColor" : "none"} /> {isSaved ? "Saved" : "Save for later"}
     </button>

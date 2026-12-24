@@ -17,14 +17,15 @@ export function deadlineStatus(o: Opportunity, now = new Date()): DeadlineStatus
   return "open";
 }
 
+/** Monochrome status tones (black/white/gray theme): urgency via weight & contrast, never color. */
 export const STATUS_META: Record<DeadlineStatus, { label: string; tone: string }> = {
-  upcoming: { label: "Upcoming", tone: "bg-indigo-50 text-indigo-700 ring-indigo-600/20 dark:bg-indigo-500/10 dark:text-indigo-300" },
-  open: { label: "Open", tone: "bg-emerald-50 text-emerald-700 ring-emerald-600/20 dark:bg-emerald-500/10 dark:text-emerald-300" },
-  "closing-soon": { label: "Closing soon", tone: "bg-amber-50 text-amber-700 ring-amber-600/20 dark:bg-amber-500/10 dark:text-amber-300" },
-  "closing-3-days": { label: "Closing in 3 days", tone: "bg-amber-50 text-amber-800 ring-amber-600/30 dark:bg-amber-500/10 dark:text-amber-200" },
-  "closing-today": { label: "Closing today", tone: "bg-red-50 text-red-700 ring-red-600/20 dark:bg-red-500/10 dark:text-red-300" },
-  closed: { label: "Closed", tone: "bg-neutral-100 text-neutral-500 ring-neutral-500/20 dark:bg-neutral-800 dark:text-neutral-400" },
-  rolling: { label: "Rolling", tone: "bg-sky-50 text-sky-700 ring-sky-600/20 dark:bg-sky-500/10 dark:text-sky-300" },
+  upcoming: { label: "Upcoming", tone: "bg-neutral-100 text-neutral-600 ring-neutral-500/20 dark:bg-neutral-800 dark:text-neutral-300" },
+  open: { label: "Open", tone: "bg-black text-white ring-black dark:bg-white dark:text-black" },
+  "closing-soon": { label: "Closing soon", tone: "bg-neutral-200 text-neutral-800 ring-neutral-500/30 dark:bg-neutral-700 dark:text-white" },
+  "closing-3-days": { label: "Closing in 3 days", tone: "bg-neutral-800 text-white ring-neutral-800 dark:bg-neutral-200 dark:text-black" },
+  "closing-today": { label: "Closing today", tone: "bg-black text-white ring-black underline decoration-white/60 underline-offset-2 dark:bg-white dark:text-black" },
+  closed: { label: "Closed", tone: "bg-neutral-100 text-neutral-400 ring-neutral-500/15 dark:bg-neutral-800 dark:text-neutral-500" },
+  rolling: { label: "Rolling", tone: "bg-neutral-100 text-neutral-700 ring-neutral-500/25 dark:bg-neutral-800 dark:text-neutral-200" },
 };
 
 export function countdownLabel(o: Opportunity, now = new Date()): string {
