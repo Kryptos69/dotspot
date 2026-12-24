@@ -45,23 +45,23 @@ export default async function HomePage() {
       {/* ── Hero film ── */}
       <HeroVideo>
         <p className="text-[12px] font-semibold uppercase tracking-[0.32em] text-white/60">Dotspot</p>
-        <h1 className="mx-auto mt-6 max-w-4xl text-[44px] font-medium leading-[1.04] tracking-[-0.03em] sm:text-7xl lg:text-[88px]">
+        <h1 className="mt-6 text-[42px] font-medium leading-[1.05] tracking-[-0.03em] sm:text-6xl lg:text-[68px]">
           <HeroLine delay={0.05}>Your next <em className="font-serif font-normal italic tracking-normal text-white">Web3</em></HeroLine>
           <HeroLine delay={0.17}>opportunity</HeroLine>
           <HeroLine delay={0.29}>starts here.</HeroLine>
         </h1>
-        <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-white/70 sm:text-lg">
+        <p className="mt-6 max-w-md text-base leading-relaxed text-white/70 sm:text-lg">
           Discover jobs, hackathons, grants, bounties and more. Everything worth building for, in one place.
         </p>
 
-        <form action="/discover" method="get" className="mx-auto mt-10 flex max-w-xl items-center gap-2 rounded-full bg-white/95 p-1.5 shadow-2xl backdrop-blur transition focus-within:ring-2 focus-within:ring-white/70" role="search">
+        <form action="/discover" method="get" className="mt-10 flex max-w-md items-center gap-2 rounded-full bg-white/95 p-1.5 shadow-2xl backdrop-blur transition focus-within:ring-2 focus-within:ring-white/70" role="search">
           <Search size={18} className="ml-3 shrink-0 text-neutral-400" aria-hidden />
           <label htmlFor="hero-q" className="sr-only">Search opportunities</label>
           <input id="hero-q" name="q" placeholder="Search hackathons, grants, jobs, bounties…" className="min-w-0 flex-1 bg-transparent text-[15px] text-ink placeholder:text-neutral-400 focus:outline-none" />
           <button type="submit" className="shrink-0 rounded-full bg-black px-5 py-2.5 text-sm font-semibold text-white transition hover:opacity-85 active:scale-95">Search</button>
         </form>
 
-        <dl className="mx-auto mt-12 grid max-w-2xl grid-cols-2 gap-y-6 sm:grid-cols-4">
+        <dl className="mt-12 grid max-w-md grid-cols-2 gap-x-6 gap-y-6">
           {stats.map((s) => (
             <div key={s.label}>
               <dd className="text-2xl font-light tracking-tight text-white sm:text-[28px]"><CountUp value={s.value} /></dd>
