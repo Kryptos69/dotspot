@@ -101,10 +101,12 @@ export function filtersToParams(f: FilterState): URLSearchParams {
   const p = new URLSearchParams();
   (Object.keys(f) as (keyof FilterState)[]).forEach((k) => {
     const v = f[k];
-    if (v !== EMPTY_FILTERS[k] && v !== "" && v != null && v !== false) p.set(k, String(v));
+    if (v !== EMPTY_FILTERS[k] && v !== "" && v != null && v !== false) p.set(k, v === true ? "1" : String(v));
   });
   return p;
 }
+
+const boolParam = (sp: URLSearchParams, k: string) => sp.get(k) === "1" || sp.get(k) === "true";
 
 export function paramsToFilters(sp: URLSearchParams): FilterState {
   const num = (k: string) => { const v = sp.get(k); return v ? Number(v) : null; };
@@ -117,12 +119,12 @@ export function paramsToFilters(sp: URLSearchParams): FilterState {
     locationType: sp.get("locationType") || "all",
     experience: sp.get("experience") || "all",
     status: sp.get("status") || "all",
-    beginnerOnly: sp.get("beginnerOnly") === "1",
-    paidOnly: sp.get("paidOnly") === "1",
-    remoteWorldwide: sp.get("remoteWorldwide") === "1",
+    beginnerOnly: boolParam(sp, "beginnerOnly"),
+    paidOnly: boolParam(sp, "paidOnly"),
+    remoteWorldwide: boolParam(sp, "remoteWorldwide"),
     closingWithinDays: num("closingWithinDays"),
-    onlyNew: sp.get("onlyNew") === "1",
-    onlyUpcoming: sp.get("onlyUpcoming") === "1",
+    onlyNew: boolParam(sp, "onlyNew"),
+    onlyUpcoming: boolParam(sp, "onlyUpcoming"),
     minReward: num("minReward"),
     skill: sp.get("skill") || "all",
     sort: (sp.get("sort") as SortKey) || "newest",
