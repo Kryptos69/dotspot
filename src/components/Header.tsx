@@ -12,6 +12,7 @@ import { CATEGORIES } from "@/lib/categories";
 
 const PRIMARY = [
   { href: "/discover", label: "Discover" },
+  { href: "/radar", label: "Radar" },
   { href: "/hackathons", label: "Hackathons" },
   { href: "/grants", label: "Grants" },
   { href: "/jobs", label: "Jobs" },

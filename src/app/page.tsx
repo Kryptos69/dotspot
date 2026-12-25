@@ -132,6 +132,25 @@ export default async function HomePage() {
       {/* ── Signature: Match Finder ── */}
       <MatchFinder />
 
+      {/* ── Radar teaser ── */}
+      <section className="mx-auto max-w-6xl px-5 pb-24 sm:px-6" aria-label="Dotspot Radar">
+        <Reveal>
+          <div className="relative overflow-hidden rounded-[28px] bg-black px-6 py-14 text-center text-white sm:px-10">
+            <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-white/[0.07] blur-[80px]" aria-hidden />
+            <p className="relative text-[11px] font-semibold uppercase tracking-[0.28em] text-white/40">New · Dotspot Radar</p>
+            <h2 className="relative mx-auto mt-4 max-w-lg text-[30px] font-medium leading-[1.15] tracking-[-0.02em] sm:text-[38px]">
+              Don’t scroll. <em className="font-serif font-normal italic">Swipe.</em>
+            </h2>
+            <p className="relative mx-auto mt-3 max-w-md text-[15px] leading-relaxed text-white/60">
+              A fast deck of verified opportunities matched to your skills. Right to save, left to skip.
+            </p>
+            <Link href="/radar" className="relative mt-8 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-black transition hover:bg-neutral-200 active:scale-95">
+              Open Radar <ArrowRight size={15} />
+            </Link>
+          </div>
+        </Reveal>
+      </section>
+
       {/* ── Black section: builders / programmes ── */}
       <section className="bg-black text-white" aria-label="Who Dotspot is for">
         <div className="mx-auto grid max-w-6xl gap-14 px-5 py-24 sm:px-6 sm:py-32 md:grid-cols-2 md:gap-0">
