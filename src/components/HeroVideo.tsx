@@ -2,7 +2,7 @@
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useEffect, useRef, type ReactNode } from "react";
 
-const MASK_BOTTOM = "linear-gradient(to bottom, black 52%, transparent 96%)";
+const MASK_BOTTOM = "linear-gradient(to bottom, black 34%, transparent 78%)";
 
 /**
  * Full-screen hero film: the Dotspot film fills the entire hero viewport
@@ -40,7 +40,7 @@ export function HeroVideo({ children }: { children: ReactNode }) {
 
       {/* Legibility gradients: top shade + deep bottom fade into black */}
       <div className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/60 to-transparent" aria-hidden />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[46%] bg-gradient-to-t from-black via-black/55 to-transparent" aria-hidden />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[52%] bg-gradient-to-t from-black via-black/75 to-transparent" aria-hidden />
       <div className="pointer-events-none absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-black/45 to-transparent" aria-hidden />
       <div className="pointer-events-none absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-black/45 to-transparent" aria-hidden />
 
