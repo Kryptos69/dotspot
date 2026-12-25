@@ -2,30 +2,31 @@
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useEffect, useRef, type ReactNode } from "react";
 
-const MASK_BOTTOM = "linear-gradient(to bottom, black 62%, transparent 100%)";
+const MASK_BOTTOM = "linear-gradient(to bottom, black 60%, transparent 100%)";
 
 /**
- * Hero film, properly separated from copy:
- * - The film fills the TOP of the hero edge-to-edge and fades out before
- *   the text zone begins — no scene ever plays behind the headline.
- * - Tagline + search sit below on solid black, revealed on scroll.
- * 1440p120 loop without the white end-card; transform/opacity-only motion.
+ * One-screen hero: film fills the top of the viewport and fades out;
+ * headline + glass search + stats sit directly below it on solid black —
+ * video, text, and search are all visible together in the first screen.
+ * On shorter screens the section simply grows and scrolls naturally.
  */
 export function HeroVideo({ children }: { children: ReactNode }) {
   const reduce = useReducedMotion();
   const videoRef = useRef<HTMLVideoElement>(null);
   const { scrollY } = useScroll();
-  const videoScale = useTransform(scrollY, [0, 700], [1.04, 1.12]);
-  const videoY = useTransform(scrollY, [0, 700], [0, -24]);
+  const videoScale = useTransform(scrollY, [0, 700], [1.05, 1.14]);
+  const videoY = useTransform(scrollY, [0, 700], [0, -20]);
+  const contentOpacity = useTransform(scrollY, [0, 520], [1, 0.3]);
+  const contentY = useTransform(scrollY, [0, 520], [0, -28]);
 
   useEffect(() => {
     if (reduce) videoRef.current?.pause();
   }, [reduce]);
 
   return (
-    <section className="relative overflow-hidden bg-black text-white" aria-label="Introduction">
-      {/* Film across the top — full bleed, fading out before the copy zone */}
-      <div className="relative h-[56svh] min-h-[320px] lg:h-[64svh]" aria-hidden>
+    <section className="relative flex min-h-[100svh] flex-col overflow-hidden bg-black text-white" aria-label="Introduction">
+      {/* Film — top of the hero screen, fading out before the copy zone */}
+      <div className="relative min-h-[300px] flex-1" aria-hidden>
         <motion.div className="will-transform absolute inset-0" style={reduce ? undefined : { scale: videoScale, y: videoY }}>
           <video
             ref={videoRef}
@@ -39,12 +40,14 @@ export function HeroVideo({ children }: { children: ReactNode }) {
           </video>
         </motion.div>
         <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-black/45 to-transparent" />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black to-transparent" />
       </div>
 
-      {/* Copy zone — solid black, nothing moving behind the text */}
-      <div className="relative z-10 mx-auto -mt-6 w-full max-w-4xl px-5 pb-24 text-center sm:px-8">
-        {children}
+      {/* Copy zone — headline, search, stats: all on solid black, same screen */}
+      <div className="relative z-10 mx-auto w-full max-w-4xl flex-none px-5 pb-14 pt-2 text-center sm:px-8">
+        <motion.div className="will-transform w-full" style={reduce ? undefined : { opacity: contentOpacity, y: contentY }}>
+          {children}
+        </motion.div>
       </div>
     </section>
   );
