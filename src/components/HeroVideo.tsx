@@ -3,21 +3,22 @@ import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion
 import { useEffect, useRef, type ReactNode } from "react";
 
 /**
- * Right-full-screen film, fading left:
- * - The film fills the whole hero (edge-to-edge, full height) anchored right.
- * - A left→right black gradient makes the LEFT side solid black while the
- *   RIGHT stays fully visible — the film melts away behind the copy zone,
- *   no border or rectangle edge anywhere.
- * - Headline + glass search + stats live on the left, over solid black,
- *   completely clear of the moving film.
+ * Right-side film, ENTIRE frame visible:
+ * - The video sits in an exact 16:9 box on the right — object-cover in a
+ *   true-ratio box crops nothing, so every scene plays in full.
+ * - Only the panel's far-left edge (18%) feather-fades into black and a
+ *   soft radial edge melt removes any border — the film blends into the
+ *   page without losing a single scene.
+ * - Headline + glass search live on the left, in the same hero screen.
+ * Mobile stacks copy first, film below at full width.
  */
 export function HeroVideo({ children }: { children: ReactNode }) {
   const reduce = useReducedMotion();
   const videoRef = useRef<HTMLVideoElement>(null);
   const { scrollY } = useScroll();
-  const videoScale = useTransform(scrollY, [0, 700], [1.04, 1.12]);
   const contentOpacity = useTransform(scrollY, [0, 520], [1, 0.3]);
   const contentY = useTransform(scrollY, [0, 520], [0, -28]);
+  const videoY = useTransform(scrollY, [0, 700], [0, -16]);
 
   useEffect(() => {
     if (reduce) videoRef.current?.pause();
@@ -25,35 +26,36 @@ export function HeroVideo({ children }: { children: ReactNode }) {
 
   return (
     <section className="relative flex min-h-[100svh] items-center overflow-hidden bg-black text-white" aria-label="Introduction">
-      {/* Film — full screen, anchored right */}
-      <motion.div className="will-transform absolute inset-0" style={reduce ? undefined : { scale: videoScale }} aria-hidden>
-        <video
-          ref={videoRef}
-          className="h-full w-full object-cover object-[78%_center]"
-          autoPlay muted loop playsInline preload="metadata"
-          poster="/hero-poster.jpg"
-          aria-hidden tabIndex={-1}
-        >
-          <source src="/hero-v2.mp4" type="video/mp4" />
-        </video>
-      </motion.div>
+      <div className="pointer-events-none absolute right-[8%] top-1/2 h-[420px] w-[560px] -translate-y-1/2 rounded-full bg-white/[0.05] blur-[110px]" aria-hidden />
 
-      {/* Fade: solid black on the left → transparent on the right (film stays clear there) */}
-      <div
-        className="pointer-events-none absolute inset-0"
-        style={{ background: "linear-gradient(to right, black 0%, black 44%, rgba(0,0,0,0.72) 64%, transparent 88%)" }}
-        aria-hidden
-      />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black to-transparent" aria-hidden />
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-black/50 to-transparent" aria-hidden />
-      <div className="pointer-events-none absolute inset-0 bg-black/55 lg:hidden" aria-hidden />
-
-      {/* Copy on the left, over solid black */}
-      <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center px-5 py-32 sm:px-8 lg:grid-cols-2">
-        <motion.div className="will-transform w-full max-w-xl" style={reduce ? undefined : { opacity: contentOpacity, y: contentY }}>
+      <div className="relative z-10 mx-auto grid w-full max-w-[1440px] items-center gap-12 px-5 py-28 sm:px-8 lg:grid-cols-[0.88fr_1.12fr] lg:gap-6">
+        <motion.div className="will-transform order-1 w-full max-w-[560px]" style={reduce ? undefined : { opacity: contentOpacity, y: contentY }}>
           {children}
         </motion.div>
-        <div className="hidden lg:block" aria-hidden />
+
+        <motion.div
+          className="will-transform relative order-2 mx-auto aspect-video w-full max-w-[880px] lg:mx-0 lg:justify-self-end"
+          style={reduce ? undefined : { y: videoY }}
+          aria-hidden
+        >
+          <video
+            ref={videoRef}
+            className="absolute inset-0 h-full w-full object-cover brightness-[1.06]"
+            style={{
+              WebkitMaskImage: "radial-gradient(ellipse 92% 94% at 50% 50%, black 72%, transparent 100%)",
+              maskImage: "radial-gradient(ellipse 92% 94% at 50% 50%, black 72%, transparent 100%)",
+            }}
+            autoPlay muted loop playsInline preload="metadata"
+            poster="/hero-poster.jpg"
+            aria-hidden tabIndex={-1}
+          >
+            <source src="/hero-v2.mp4" type="video/mp4" />
+          </video>
+          {/* Feather the panel's left edge into the page (thin melt, film stays whole) */}
+          <div className="pointer-events-none absolute inset-y-0 left-0 w-[22%] bg-gradient-to-r from-black to-transparent" />
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-black/70 to-transparent" />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-black/70 to-transparent" />
+        </motion.div>
       </div>
     </section>
   );
