@@ -6,6 +6,7 @@ import { CATEGORIES, categoryBySlug } from "@/lib/categories";
 import { ListingExplorer } from "@/components/ListingExplorer";
 import { UiverseLoader } from "@/components/ui-elements/UiverseLoader";
 import { CategoryIcon } from "@/components/CategoryIcon";
+import { NotifyButton } from "@/components/NotifyButton";
 import Link from "next/link";
 
 export function generateStaticParams() {
@@ -37,6 +38,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
           <Link href="/discover" className="rounded-full border border-neutral-300 px-4 py-1.5 font-medium text-ink hover:bg-neutral-50 dark:border-neutral-700 dark:text-white dark:hover:bg-neutral-900">View everything</Link>
           <Link href={`/discover?closingWithinDays=7`} className="rounded-full border border-neutral-300 px-4 py-1.5 font-medium text-ink hover:bg-neutral-50 dark:border-neutral-700 dark:text-white dark:hover:bg-neutral-900">Closing this week</Link>
           <Link href="/submit" className="rounded-full border border-neutral-300 px-4 py-1.5 font-medium text-ink hover:bg-neutral-50 dark:border-neutral-700 dark:text-white dark:hover:bg-neutral-900">Submit a listing</Link>
+          <NotifyButton category={cat.slug} />
         </div>
       </header>
       <Suspense fallback={<div className="py-20"><UiverseLoader label={`Loading ${cat.label.toLowerCase()}`} /></div>}>

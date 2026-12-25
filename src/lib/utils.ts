@@ -13,4 +13,4 @@ export function formatReward(o: { rewardMin?: number; rewardMax?: number; reward
   return `${cur} ${fmt(o.rewardMax ?? o.rewardMin!)}`;
 }
 export const ECOSYSTEMS = ["Ethereum", "Solana", "Polygon", "Arbitrum", "Base", "Optimism", "Avalanche", "NEAR", "Bitcoin", "Stellar", "Sui", "Aptos", "Cross-chain"];
-export const SKILLS = ["Solidity", "Rust", "Functional programming", "Smart contracts", "Frontend", "Backend", "DevOps", "Security", "Design", "Content", "Research", "Data", "Mobile", "ZK / Cryptography"];
+export const SKILLS = ["Solidity", "Rust", "Smart contracts", "Frontend", "Backend", "Software Engineering", "Full-stack", "DevOps", "Security", "Design", "Content", "Research", "Data", "Data Engineering", "AI / ML", "Mobile", "ZK / Cryptography"];

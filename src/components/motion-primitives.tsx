@@ -20,14 +20,15 @@ export function Reveal({ children, delay = 0, y = 28, className }: { children: R
   );
 }
 
-/** Hero line: plays on mount with stagger. */
+/** Hero line: reveals when scrolled into view (staggered). */
 export function HeroLine({ children, delay = 0, className }: { children: ReactNode; delay?: number; className?: string }) {
   const reduce = useReducedMotion();
   return (
     <motion.span
       className={className}
       initial={reduce ? false : { opacity: 0, y: 34 }}
-      animate={{ opacity: 1, y: 0 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-40px" }}
       transition={{ duration: 0.85, delay, ease: EASE }}
       style={{ display: "block" }}
     >

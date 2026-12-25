@@ -91,7 +91,7 @@ export function ListingExplorer({ opportunities, initialCategory, lockCategory =
         <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center">
           <div className="relative flex-1">
             <Search size={16} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-neutral-400" />
-            <Input value={filters.q} onChange={(e) => set({ q: e.target.value })} placeholder="Search titles, organisations, skills, ecosystems…" aria-label="Search opportunities" className="rounded-full border-transparent bg-neutral-100 py-2.5 pl-10 dark:border-transparent dark:bg-white/10" />
+            <Input value={filters.q} onChange={(e) => set({ q: e.target.value })} placeholder="Search titles, organisations, skills, ecosystems…" aria-label="Search opportunities" className="rounded-full border-black/[0.06] bg-white/60 py-2.5 pl-10 shadow-[inset_0_1px_0_rgba(255,255,255,0.7)] backdrop-blur-xl dark:border-white/10 dark:bg-white/10 dark:shadow-none" />
           </div>
           <div className="flex items-center gap-2">
             {/* Mobile: open/close filter sheet */}

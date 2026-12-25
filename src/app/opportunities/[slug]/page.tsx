@@ -11,6 +11,7 @@ import { OpportunityGrid } from "@/components/OpportunityCard";
 import { CategoryIcon } from "@/components/CategoryIcon";
 import { ReportForm } from "@/components/ReportForm";
 import { SaveButton } from "@/components/SaveButton";
+import { NotifyButton } from "@/components/NotifyButton";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
@@ -74,6 +75,7 @@ export default async function OpportunityDetailPage({ params }: { params: Promis
             <span className="inline-flex items-center gap-2 rounded-full bg-neutral-200 px-6 py-3 text-sm font-semibold text-neutral-500 dark:bg-neutral-800 dark:text-neutral-400"><Clock size={15} /> Applications closed</span>
           )}
           <SaveButton slug={o.slug} title={o.title} />
+          <NotifyButton category={o.category} />
           <a href={o.sourceUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline dark:text-neutral-400">View original source <ExternalLink size={13} /></a>
         </div>
         <p className="mt-3 flex items-start gap-1.5 text-xs text-neutral-400"><ShieldAlert size={13} className="mt-0.5 shrink-0" /> Dotspot never asks for wallet connections or seed phrases. Verify pay and terms on the official page before applying.</p>

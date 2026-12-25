@@ -78,11 +78,16 @@ export function Header() {
         </nav>
 
         <div className="ml-auto flex items-center gap-1 sm:gap-1.5">
-          <form onSubmit={submitSearch} className="relative hidden md:block" role="search">
-            <Search size={14} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400" />
-            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search" aria-label="Search opportunities"
-              className="w-36 rounded-full border border-transparent bg-neutral-100 py-1.5 pl-8 pr-3 text-[13px] text-ink placeholder:text-neutral-400 transition-all focus:w-56 focus:bg-white focus:outline-none focus:ring-1 focus:ring-black/20 dark:bg-white/10 dark:text-white dark:focus:bg-neutral-900 dark:focus:ring-white/25 lg:w-44" />
-          </form>
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new Event("dotspot:open-search"))}
+            aria-label="Search opportunities (Control K)"
+            className="relative hidden w-44 items-center gap-2 rounded-full border border-black/[0.04] bg-white/50 py-1.5 pl-8 pr-2.5 text-left text-[13px] text-neutral-400 shadow-[inset_0_1px_0_rgba(255,255,255,0.6)] backdrop-blur-xl transition hover:bg-white/70 hover:text-neutral-500 dark:border-white/[0.08] dark:bg-white/10 dark:shadow-none dark:hover:bg-white/15 md:flex lg:w-52"
+          >
+            <Search size={14} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2" />
+            <span className="flex-1">Search</span>
+            <kbd className="rounded-md bg-black/[0.06] px-1.5 py-0.5 text-[10px] font-medium text-neutral-500 dark:bg-white/10 dark:text-neutral-300">⌘K</kbd>
+          </button>
           <Link href="/submit" className="hidden items-center gap-1 rounded-full bg-ink px-3.5 py-1.5 text-[13px] font-medium text-white transition hover:opacity-85 dark:bg-white dark:text-black md:inline-flex">
             <Plus size={14} /> Submit
           </Link>
