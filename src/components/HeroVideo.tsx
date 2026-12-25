@@ -42,8 +42,8 @@ export function HeroVideo({ children }: { children: ReactNode }) {
             ref={videoRef}
             className="absolute inset-0 h-full w-full object-cover brightness-[1.06]"
             style={{
-              WebkitMaskImage: "radial-gradient(ellipse 92% 94% at 50% 50%, black 72%, transparent 100%)",
-              maskImage: "radial-gradient(ellipse 92% 94% at 50% 50%, black 72%, transparent 100%)",
+              WebkitMaskImage: "radial-gradient(ellipse 74% 70% at 52% 50%, black 46%, transparent 100%)",
+              maskImage: "radial-gradient(ellipse 74% 70% at 52% 50%, black 46%, transparent 100%)",
             }}
             autoPlay muted loop playsInline preload="metadata"
             poster="/hero-poster.jpg"
@@ -51,10 +51,11 @@ export function HeroVideo({ children }: { children: ReactNode }) {
           >
             <source src="/hero-v2.mp4" type="video/mp4" />
           </video>
-          {/* Feather the panel's left edge into the page (thin melt, film stays whole) */}
-          <div className="pointer-events-none absolute inset-y-0 left-0 w-[22%] bg-gradient-to-r from-black to-transparent" />
-          <div className="pointer-events-none absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-black/70 to-transparent" />
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-black/70 to-transparent" />
+          {/* Feather every edge into the page — no border, small melt on the left */}
+          <div className="pointer-events-none absolute inset-y-0 left-0 w-[30%] bg-gradient-to-r from-black via-black/55 to-transparent" />
+          <div className="pointer-events-none absolute inset-y-0 right-0 w-[18%] bg-gradient-to-l from-black via-black/45 to-transparent" />
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-black to-transparent" />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black to-transparent" />
         </motion.div>
       </div>
     </section>
