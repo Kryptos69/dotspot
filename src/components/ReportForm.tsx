@@ -29,7 +29,7 @@ export function ReportForm({ slug, title }: { slug: string; title: string }) {
   );
   return (
     <form
-      onSubmit={(e) => { e.preventDefault(); addReport({ id: `r_${Date.now()}`, opportunitySlug: slug, opportunityTitle: title, type, detail: detail.trim() || TYPES.find(t => t.value === type)?.label || type, status: "open", createdAt: new Date().toISOString() }); pushNotification({ title: "Report submitted", body: `Thanks for flagging “${title}”.`, kind: "system" }); setDone(true); }}
+      onSubmit={(e) => { e.preventDefault(); const report: Report = { id: `r_${Date.now()}`, opportunitySlug: slug, opportunityTitle: title, type, detail: detail.trim() || TYPES.find(t => t.value === type)?.label || type, status: "open", createdAt: new Date().toISOString() }; addReport(report); fetch("/api/reports", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(report) }).catch(() => {}); pushNotification({ title: "Report submitted", body: `Thanks for flagging “${title}”.`, kind: "system" }); setDone(true); }}
       className="space-y-3 rounded-2xl border border-neutral-200 bg-white p-4 dark:border-neutral-800 dark:bg-neutral-900"
     >
       <p className="text-sm font-semibold text-ink dark:text-white">Report this listing</p>

@@ -18,21 +18,21 @@ export function HeroVideo({ children }: { children: ReactNode }) {
 
   return (
     <section className="relative overflow-hidden bg-black text-white" aria-label="Introduction">
-      <div className="mx-auto grid min-h-[100svh] w-full max-w-[1400px] items-center gap-10 px-5 pb-20 pt-28 sm:px-8 lg:grid-cols-[0.85fr_1.3fr] lg:gap-4 lg:pb-24">
+      <div className="mx-auto grid min-h-[100svh] w-full max-w-[1500px] items-center gap-10 px-5 pb-20 pt-28 sm:px-8 lg:grid-cols-[0.8fr_1.45fr] lg:gap-2 lg:pb-24">
         <motion.div className="will-transform relative z-10 w-full max-w-[560px]" style={reduce ? undefined : { opacity, y }}>
           {children}
         </motion.div>
 
         <motion.div
-          className="will-transform relative mx-auto aspect-video w-full max-w-[900px] lg:mx-0 lg:justify-self-end"
+          className="will-transform relative mx-auto aspect-video w-full max-w-[1040px] lg:mx-0 lg:justify-self-end"
           style={reduce ? undefined : { scale: videoScale, y: videoY }}
           aria-hidden
         >
           <video
             className="h-full w-full object-cover brightness-110"
             style={{
-              WebkitMaskImage: "linear-gradient(to right, transparent 0%, black 34%, black 100%)",
-              maskImage: "linear-gradient(to right, transparent 0%, black 34%, black 100%)",
+              WebkitMaskImage: "radial-gradient(ellipse 78% 82% at 54% 50%, black 52%, transparent 100%)",
+              maskImage: "radial-gradient(ellipse 78% 82% at 54% 50%, black 52%, transparent 100%)",
             }}
             autoPlay muted loop playsInline preload="metadata"
             poster="/hero-poster.jpg"
@@ -41,9 +41,9 @@ export function HeroVideo({ children }: { children: ReactNode }) {
             <source src="/hero-v2.mp4" type="video/mp4" />
           </video>
           {/* edge melts */}
-          <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-black to-transparent" />
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black to-transparent" />
-          <div className="pointer-events-none absolute inset-y-0 right-0 w-28 bg-gradient-to-l from-black/70 to-transparent" />
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black to-transparent" />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black to-transparent" />
+          <div className="pointer-events-none absolute inset-y-0 right-0 w-36 bg-gradient-to-l from-black/80 to-transparent" />
         </motion.div>
       </div>
     </section>

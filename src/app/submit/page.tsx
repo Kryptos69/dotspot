@@ -44,6 +44,9 @@ export default function SubmitPage() {
       status: "pending", submittedBy: user?.email || "guest", submittedAt: new Date().toISOString(),
     };
     addSubmission(submission);
+    // Persist server-side when Supabase is configured (validated + rate-limited there);
+    // failures are silent here because the local copy above keeps the demo flow working.
+    fetch("/api/submissions", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(submission) }).catch(() => {});
     pushNotification({ title: "Submission received", body: `“${v.title}” is in the moderation queue.`, kind: "submission", href: "/my-submissions" });
     setDone(submission);
   };
