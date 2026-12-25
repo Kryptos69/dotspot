@@ -13,13 +13,7 @@ html { scroll-behavior: smooth; }
 
 body { @apply bg-white text-ink antialiased dark:bg-[#0A0B0D] dark:text-neutral-100; font-feature-settings: "cv11", "ss01"; }
 
-/* Dotspot logo cursor (ring + satellite dot), theme-aware */
-body { cursor: url("/cursor-light.svg") 15 19, auto; }
-.dark body { cursor: url("/cursor-dark.svg") 15 19, auto; }
-a, button, [role="switch"], select, label { cursor: url("/cursor-pointer.svg") 12 14, pointer; }
-.dark a, .dark button, .dark [role="switch"], .dark select, .dark label { cursor: url("/cursor-dark.svg") 15 19, pointer; }
-input, textarea { cursor: text; }
-@media (hover: none), (pointer: coarse) { body, a, button { cursor: auto; } }
+/* Standard system pointer everywhere (custom logo cursor removed). */
 
 :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 999px; }
 

@@ -24,8 +24,8 @@ export function HeroVideo({ children }: { children: ReactNode }) {
   return (
     <section className="relative overflow-hidden bg-black text-white" aria-label="Introduction">
       {/* Film across the top, fading into the page */}
-      <div className="relative h-[54svh] min-h-[340px] lg:h-[64svh]" aria-hidden>
-        <motion.div className="will-transform absolute inset-0" style={reduce ? undefined : { scale: videoScale, opacity: videoOpacity }}>
+      <div className="relative mx-auto aspect-video w-full max-w-5xl px-4 sm:px-6" aria-hidden>
+        <motion.div className="will-transform absolute inset-4 sm:inset-x-6 sm:inset-y-0" style={reduce ? undefined : { scale: videoScale, opacity: videoOpacity }}>
           <video
             ref={videoRef}
             className="h-full w-full object-cover object-[center_38%]"
@@ -43,7 +43,7 @@ export function HeroVideo({ children }: { children: ReactNode }) {
       </div>
 
       {/* Tagline + search revealed below the film */}
-      <div className="relative z-10 mx-auto -mt-24 w-full max-w-4xl px-5 pb-24 text-center sm:px-8 lg:-mt-32">
+      <div className="relative z-10 mx-auto -mt-14 w-full max-w-4xl px-5 pb-24 text-center sm:px-8 lg:-mt-20">
         {children}
       </div>
     </section>

@@ -8,6 +8,7 @@ import { OpportunityGrid } from "@/components/OpportunityCard";
 import { SectionHeading } from "@/components/ui";
 import { HeroVideo } from "@/components/HeroVideo";
 import { WorkflowDiagram } from "@/components/WorkflowDiagram";
+import { MatchFinder } from "@/components/MatchFinder";
 import { CountUp, HeroLine, Reveal } from "@/components/motion-primitives";
 import { SOCIAL_LINKS, XIcon } from "@/components/Socials";
 import { Send, MessagesSquare } from "lucide-react";
@@ -127,6 +128,9 @@ export default async function HomePage() {
           <WorkflowDiagram />
         </div>
       </section>
+
+      {/* ── Signature: Match Finder ── */}
+      <MatchFinder />
 
       {/* ── Black section: builders / programmes ── */}
       <section className="bg-black text-white" aria-label="Who Dotspot is for">
