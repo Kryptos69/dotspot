@@ -55,7 +55,7 @@ export default async function HomePage() {
           Discover jobs, hackathons, grants, bounties and more. Everything worth building for, in one place.
         </p>
 
-        <form action="/discover" method="get" className="mt-10 flex max-w-md items-center gap-2 rounded-full border border-white/25 bg-white/10 p-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_20px_50px_-20px_rgba(0,0,0,0.8)] backdrop-blur-2xl transition focus-within:border-white/50 focus-within:bg-white/15 focus-within:ring-2 focus-within:ring-white/25" role="search">
+        <form action="/discover" method="get" className="mt-10 flex max-w-md items-center gap-2 rounded-full border border-white/25 bg-white/10 p-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_20px_50px_-20px_rgba(0,0,0,0.8)] backdrop-blur-md transition focus-within:border-white/50 focus-within:bg-white/15 focus-within:ring-2 focus-within:ring-white/25" role="search">
           <Search size={18} className="ml-3 shrink-0 text-white/60" aria-hidden />
           <label htmlFor="hero-q" className="sr-only">Search opportunities</label>
           <input id="hero-q" name="q" placeholder="Search hackathons, grants, jobs, bounties…" className="min-w-0 flex-1 bg-transparent text-[15px] text-white placeholder:text-white/40 focus:outline-none" />
@@ -136,7 +136,7 @@ export default async function HomePage() {
       <section className="mx-auto max-w-6xl px-5 pb-24 sm:px-6" aria-label="Dotspot Radar">
         <Reveal>
           <div className="relative overflow-hidden rounded-[28px] bg-black px-6 py-14 text-center text-white sm:px-10">
-            <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-white/[0.07] blur-[80px]" aria-hidden />
+            <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-white/[0.07] " aria-hidden />
             <p className="relative text-[11px] font-semibold uppercase tracking-[0.28em] text-white/40">New · Dotspot Radar</p>
             <h2 className="relative mx-auto mt-4 max-w-lg text-[30px] font-medium leading-[1.15] tracking-[-0.02em] sm:text-[38px]">
               Don’t scroll. <em className="font-serif font-normal italic">Swipe.</em>

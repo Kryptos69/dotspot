@@ -1,7 +1,6 @@
 "use client";
 import Link from "next/link";
 import { useStore } from "@/lib/store";
-import { AuthGate } from "@/components/AuthGate";
 import { Button } from "@/components/ui";
 import { categoryBySlug } from "@/lib/categories";
 import { formatDate } from "@/lib/deadlines";
@@ -13,10 +12,8 @@ const STATUS = {
 } as const;
 
 export default function MySubmissionsPage() {
-  const { user, submissions } = useStore();
-  if (!user) return <AuthGate title="My submissions" />;
+  const { submissions } = useStore();
   return (
-    <AuthGate>
       <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
@@ -48,6 +45,5 @@ export default function MySubmissionsPage() {
           </ul>
         )}
       </div>
-    </AuthGate>
   );
 }

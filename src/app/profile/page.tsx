@@ -2,7 +2,6 @@
 import Link from "next/link";
 import { Bookmark, CalendarDays, ListPlus, Sparkles } from "lucide-react";
 import { useStore } from "@/lib/store";
-import { AuthGate } from "@/components/AuthGate";
 import { Button, Field, Input, Select } from "@/components/ui";
 import { ECOSYSTEMS, SKILLS, cn } from "@/lib/utils";
 import { useState } from "react";
@@ -24,17 +23,16 @@ function ChipToggle({ options, selected, onToggle }: { options: string[]; select
 export default function ProfilePage() {
   const { user, saved, submissions, updateUser, prefs, setPrefs } = useStore();
   const [msg, setMsg] = useState("");
-  if (!user) return <AuthGate title="Your profile" />;
   const toggleIn = (arr: string[], v: string) => (arr.includes(v) ? arr.filter((x) => x !== v) : [...arr, v]);
+  const profileUser = user ?? { id: "guest", name: "Guest Builder", email: "Saved on this device only", role: "user" as const, skills: [] as string[], ecosystems: [] as string[], experienceLevel: "any" as const, remoteOnly: false };
 
   return (
-    <AuthGate>
       <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
         <header className="flex flex-wrap items-center gap-4">
-          <span className="grid h-16 w-16 place-items-center rounded-2xl bg-accent text-2xl font-bold text-white">{user.name.slice(0, 1).toUpperCase()}</span>
+          <span className="grid h-16 w-16 place-items-center rounded-2xl bg-accent text-2xl font-bold text-white">{profileUser.name.slice(0, 1).toUpperCase()}</span>
           <div>
-            <h1 className="text-3xl font-bold tracking-tight text-ink dark:text-white">{user.name}</h1>
-            <p className="text-sm text-neutral-500">{user.email} · {user.role === "admin" ? "Administrator" : "Builder"}</p>
+            <h1 className="text-3xl font-bold tracking-tight text-ink dark:text-white">{profileUser.name}</h1>
+            <p className="text-sm text-neutral-500">{profileUser.email} · {profileUser.role === "admin" ? "Administrator" : "Builder"}</p>
           </div>
         </header>
 
@@ -58,34 +56,33 @@ export default function ProfilePage() {
         >
           <h2 className="text-lg font-semibold text-ink dark:text-white">Builder profile</h2>
           <div className="grid gap-4 sm:grid-cols-2">
-            <Field label="Display name"><Input value={user.name} onChange={(e) => updateUser({ name: e.target.value })} /></Field>
-            <Field label="Country"><Input value={user.country || ""} onChange={(e) => updateUser({ country: e.target.value })} placeholder="e.g. India" /></Field>
+            <Field label="Display name"><Input value={profileUser.name} onChange={(e) => updateUser({ name: e.target.value })} /></Field>
+            <Field label="Country"><Input value={profileUser.country || ""} onChange={(e) => updateUser({ country: e.target.value })} placeholder="e.g. India" /></Field>
           </div>
           <Field label="Experience level">
-            <Select value={user.experienceLevel} onChange={(e) => updateUser({ experienceLevel: e.target.value as ExperienceLevel })}>
+            <Select value={profileUser.experienceLevel} onChange={(e) => updateUser({ experienceLevel: e.target.value as ExperienceLevel })}>
               <option value="any">Any level</option><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option><option value="advanced">Advanced</option>
             </Select>
           </Field>
           <div>
             <p className="mb-2 text-sm font-medium text-ink dark:text-white">Preferred ecosystems</p>
-            <ChipToggle options={ECOSYSTEMS} selected={user.ecosystems} onToggle={(v) => updateUser({ ecosystems: toggleIn(user.ecosystems, v) })} />
+            <ChipToggle options={ECOSYSTEMS} selected={profileUser.ecosystems} onToggle={(v) => updateUser({ ecosystems: toggleIn(profileUser.ecosystems, v) })} />
           </div>
           <div>
             <p className="mb-2 text-sm font-medium text-ink dark:text-white">Skills</p>
-            <ChipToggle options={SKILLS} selected={user.skills} onToggle={(v) => updateUser({ skills: toggleIn(user.skills, v) })} />
+            <ChipToggle options={SKILLS} selected={profileUser.skills} onToggle={(v) => updateUser({ skills: toggleIn(profileUser.skills, v) })} />
           </div>
           <label className="flex items-center justify-between gap-4 rounded-2xl bg-neutral-50 px-4 py-3 text-sm dark:bg-neutral-800/60">
             <span><strong className="block text-ink dark:text-white">Remote only</strong><span className="text-xs text-neutral-500">Recommendations prioritise remote opportunities.</span></span>
-            <input type="checkbox" checked={user.remoteOnly} onChange={(e) => updateUser({ remoteOnly: e.target.checked })} className="h-5 w-5 accent-[#111111]" aria-label="Remote only" />
+            <input type="checkbox" checked={profileUser.remoteOnly} onChange={(e) => updateUser({ remoteOnly: e.target.checked })} className="h-5 w-5 accent-[#111111]" aria-label="Remote only" />
           </label>
           {msg && <p role="status" className="rounded-xl bg-neutral-50 px-4 py-2.5 text-sm text-neutral-700 dark:bg-neutral-500/10 dark:text-neutral-300">{msg}</p>}
           <div className="flex flex-wrap gap-3">
             <Button type="submit">Save profile</Button>
-            <Button type="button" variant="secondary" onClick={() => { setPrefs({ ...prefs, ecosystems: user.ecosystems, skills: user.skills, country: user.country || "", remoteOnly: user.remoteOnly, experienceLevel: user.experienceLevel }); setMsg("Preferences synced to your discovery feed."); }}>Sync to preferences</Button>
+            <Button type="button" variant="secondary" onClick={() => { setPrefs({ ...prefs, ecosystems: profileUser.ecosystems, skills: profileUser.skills, country: profileUser.country || "", remoteOnly: profileUser.remoteOnly, experienceLevel: profileUser.experienceLevel }); setMsg("Preferences synced to your discovery feed."); }}>Sync to preferences</Button>
             <Link href="/recommendations" className="inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 text-sm font-medium text-accent hover:underline"><Sparkles size={15} /> View “For you” feed</Link>
           </div>
         </form>
       </div>
-    </AuthGate>
   );
 }

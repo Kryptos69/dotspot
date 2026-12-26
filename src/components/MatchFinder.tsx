@@ -59,8 +59,8 @@ export function MatchFinder() {
     <section className="mx-auto max-w-6xl px-5 py-24 sm:px-6 sm:py-32" aria-label="Match finder">
       <div className="mx-auto max-w-2xl text-center">
         <span className="relative mx-auto grid h-16 w-16 place-items-center text-ink dark:text-white" aria-hidden>
-          <span className="absolute inset-0 animate-ping rounded-full bg-black/[0.05] dark:bg-white/[0.07]" style={{ animationDuration: "2.6s" }} />
-          <span className="absolute inset-2 animate-ping rounded-full bg-black/[0.04] dark:bg-white/[0.05]" style={{ animationDuration: "2.6s", animationDelay: "0.7s" }} />
+          <span className="absolute inset-0  rounded-full bg-black/[0.05] dark:bg-white/[0.07]" style={{ animationDuration: "2.6s" }} />
+          <span className="absolute inset-2  rounded-full bg-black/[0.04] dark:bg-white/[0.05]" style={{ animationDuration: "2.6s", animationDelay: "0.7s" }} />
           <LogoMark size={34} className="relative" />
         </span>
         <p className="mt-5 flex items-center justify-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.28em] text-neutral-400">

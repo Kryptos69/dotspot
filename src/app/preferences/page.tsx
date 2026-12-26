@@ -2,7 +2,6 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useStore } from "@/lib/store";
-import { AuthGate } from "@/components/AuthGate";
 import { CATEGORIES } from "@/lib/categories";
 import { Button, Field, Input, Select } from "@/components/ui";
 import { ECOSYSTEMS, SKILLS, cn } from "@/lib/utils";
@@ -34,14 +33,12 @@ function Switch({ label, desc, checked, onChange }: { label: string; desc: strin
 }
 
 export default function PreferencesPage() {
-  const { user, prefs, setPrefs } = useStore();
+  const { prefs, setPrefs } = useStore();
   const [draft, setDraft] = useState(prefs);
   const [msg, setMsg] = useState("");
-  if (!user) return <AuthGate title="Your preferences" />;
   const toggle = (arr: string[], v: string) => (arr.includes(v) ? arr.filter((x) => x !== v) : [...arr, v]);
 
   return (
-    <AuthGate>
       <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
         <h1 className="text-3xl font-bold tracking-tight text-ink dark:text-white">Preferences</h1>
         <p className="mt-1 text-sm text-neutral-500">These shape your “For you” feed and which notifications you receive. Nothing is emailed without your opt-in.</p>
@@ -86,6 +83,5 @@ export default function PreferencesPage() {
           </div>
         </form>
       </div>
-    </AuthGate>
   );
 }

@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 const KIND_LABEL: Record<string, string> = { deadline: "Deadline", new: "New listing", submission: "Submission", saved: "Saved update", system: "System" };
 
 export default function NotificationsPage() {
-  const { notifications, markRead, markAllRead, user } = useStore();
+  const { notifications, markRead, markAllRead } = useStore();
   const unread = notifications.filter((n) => !n.read).length;
   return (
     <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
@@ -20,7 +20,6 @@ export default function NotificationsPage() {
         </div>
         {unread > 0 && <Button variant="secondary" onClick={markAllRead}><CheckCheck size={15} /> Mark all read</Button>}
       </div>
-      {!user && <p className="mt-4 rounded-xl bg-neutral-50 px-4 py-3 text-sm text-neutral-500 dark:bg-neutral-900">You’re browsing as a guest — <Link href="/login" className="font-medium text-accent">sign in</Link> to receive deadline reminders and new-listing alerts.</p>}
       <ul className="mt-6 space-y-3">
         {notifications.map((n) => (
           <li key={n.id} className={cn("rounded-2xl border p-5 transition", n.read ? "border-neutral-200 dark:border-neutral-800" : "border-neutral-200 bg-neutral-50/50 dark:border-neutral-500/30 dark:bg-neutral-500/5")}>

@@ -21,20 +21,29 @@ export function HeroVideo({ children }: { children: ReactNode }) {
   const videoY = useTransform(scrollY, [0, 700], [0, -16]);
 
   useEffect(() => {
-    if (reduce) videoRef.current?.pause();
+    const v = videoRef.current;
+    if (!v) return;
+    if (reduce) { v.pause(); return; }
+    // Pause decoding when the hero is off-screen — biggest smoothness win.
+    const io = new IntersectionObserver(
+      (entries) => { entries.forEach((e) => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }); },
+      { threshold: 0.05 }
+    );
+    io.observe(v);
+    return () => io.disconnect();
   }, [reduce]);
 
   return (
     <section className="relative flex min-h-[100svh] items-center overflow-hidden bg-black text-white" aria-label="Introduction">
-      <div className="pointer-events-none absolute right-[8%] top-1/2 h-[420px] w-[560px] -translate-y-1/2 rounded-full bg-white/[0.05] blur-[110px]" aria-hidden />
+      <div className="pointer-events-none absolute right-[8%] top-1/2 h-[420px] w-[560px] -translate-y-1/2 rounded-full bg-white/[0.04]" aria-hidden />
 
       <div className="relative z-10 mx-auto grid w-full max-w-[1640px] items-center gap-12 px-5 py-28 sm:px-8 lg:grid-cols-[0.8fr_1.35fr] lg:gap-4">
-        <motion.div className="will-transform order-1 w-full max-w-[560px]" style={reduce ? undefined : { opacity: contentOpacity, y: contentY }}>
+        <motion.div className="order-1 w-full max-w-[560px]" style={reduce ? undefined : { opacity: contentOpacity, y: contentY }}>
           {children}
         </motion.div>
 
         <motion.div
-          className="will-transform relative order-2 mx-auto aspect-video w-full max-w-[1060px] lg:mx-0 lg:justify-self-end"
+          className="relative order-2 mx-auto aspect-video w-full max-w-[1060px] lg:mx-0 lg:justify-self-end"
           style={reduce ? undefined : { y: videoY }}
           aria-hidden
         >

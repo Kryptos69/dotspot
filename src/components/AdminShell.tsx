@@ -5,7 +5,6 @@ import { Database, Flag, LayoutDashboard, ListChecks, RefreshCw, Settings, Shiel
 import type { ReactNode } from "react";
 import { useStore } from "@/lib/store";
 import { cn } from "@/lib/utils";
-import { Button } from "./ui";
 
 const NAV = [
   { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
@@ -18,29 +17,12 @@ const NAV = [
 ];
 
 export function AdminShell({ children }: { children: ReactNode }) {
-  const { user, loginDemo } = useStore();
+  const { user } = useStore();
   const pathname = usePathname();
-  const isAdmin = user?.role === "admin";
-
-  if (!isAdmin) {
-    return (
-      <div className="mx-auto max-w-lg px-4 py-20 text-center">
-        <span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-red-50 text-red-600 dark:bg-red-500/10"><ShieldAlert size={26} /></span>
-        <h1 className="mt-5 text-2xl font-bold text-ink dark:text-white">Admins only</h1>
-        <p className="mt-2 text-sm leading-relaxed text-neutral-500">
-          This area is protected by server-side role checks and Row Level Security. {user ? "Your account doesn’t have the admin role." : "Sign in with an admin account to continue."}
-        </p>
-        <div className="mt-6 flex justify-center gap-3">
-          <Button onClick={() => loginDemo(true)}>Use demo admin</Button>
-          <Link href="/login"><Button variant="secondary">Go to sign in</Button></Link>
-        </div>
-      </div>
-    );
-  }
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-      <p className="mb-1 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-accent dark:text-neutral-400"><ShieldAlert size={13} /> Admin console · signed in as {user.email}</p>
+      <p className="mb-1 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-accent dark:text-neutral-400"><ShieldAlert size={13} /> Admin console{user ? ` · ${user.email}` : ""} · database protected by Row Level Security</p>
       <h1 className="text-3xl font-bold tracking-tight text-ink dark:text-white">Dotspot administration</h1>
       <nav className="no-scrollbar mt-6 flex gap-2 overflow-x-auto pb-1" aria-label="Admin">
         {NAV.map((n) => {

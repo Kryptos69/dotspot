@@ -58,7 +58,7 @@ export default function SubmitPage() {
         <h1 className="mt-4 text-2xl font-bold text-ink dark:text-white">Submission received</h1>
         <p className="mt-2 text-sm leading-relaxed text-neutral-500">“<strong className="text-ink dark:text-white">{done.title}</strong>” is in the moderation queue. We check the official source, link and deadline before publishing — unreviewed submissions never go live automatically.</p>
         <div className="mt-6 flex justify-center gap-3">
-          {user ? <Button onClick={() => router.push("/my-submissions")}>Track my submissions</Button> : <Link href="/login"><Button>Sign in to track it</Button></Link>}
+          <Button onClick={() => router.push("/my-submissions")}>Track my submissions</Button>
           <Button variant="secondary" onClick={() => setDone(null)}>Submit another</Button>
         </div>
       </div>
@@ -70,7 +70,6 @@ export default function SubmitPage() {
       <h1 className="text-3xl font-bold tracking-tight text-ink dark:text-white sm:text-4xl">Submit an opportunity</h1>
       <p className="mt-2 max-w-2xl text-neutral-500 dark:text-neutral-400">Found a hackathon, grant, bounty or role we’re missing? Send it for review. Official links only — we verify every submission before it publishes.</p>
       <p className="mt-3 flex items-center gap-1.5 text-xs text-neutral-400"><ShieldCheck size={14} /> No wallet details, ever. Spam and referral links are rejected.</p>
-      {!user && <p className="mt-4 rounded-xl bg-neutral-50 px-4 py-3 text-sm text-neutral-500 dark:bg-neutral-900">You can submit as a guest, but <Link href="/login" className="font-medium text-accent">signing in</Link> lets you track status and get notified of the decision.</p>}
 
       <form onSubmit={handleSubmit(onSubmit)} className="mt-8 space-y-5 rounded-3xl border border-neutral-200 p-6 dark:border-neutral-800 sm:p-8" noValidate>
         <div className="grid gap-4 sm:grid-cols-2">

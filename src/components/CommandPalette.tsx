@@ -80,7 +80,7 @@ export function CommandPalette() {
           role="dialog" aria-modal="true" aria-label="Search opportunities"
         >
           <motion.div
-            className="w-full max-w-xl overflow-hidden rounded-[24px] border border-white/20 bg-white/90 shadow-2xl backdrop-blur-2xl dark:bg-neutral-900/90"
+            className="w-full max-w-xl overflow-hidden rounded-[24px] border border-white/20 bg-white/90 shadow-2xl backdrop-blur-md dark:bg-neutral-900/90"
             initial={{ opacity: 0, y: 16, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 10, scale: 0.98 }}
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
             onMouseDown={(e) => e.stopPropagation()}

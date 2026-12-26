@@ -97,7 +97,7 @@ export function Header() {
             {unread > 0 && <span className="absolute right-1.5 top-1.5 grid h-4 min-w-4 place-items-center rounded-full bg-black px-0.5 text-[10px] font-bold text-white dark:bg-white dark:text-black">{unread}</span>}
           </Link>
           <ThemeToggle />
-          {user ? (
+          {user && (
             <div className="relative" ref={userRef}>
               <button onClick={() => setUserOpen((v) => !v)} aria-expanded={userOpen} aria-label="Account menu" className="grid h-9 w-9 place-items-center rounded-full bg-neutral-900 text-[13px] font-semibold text-white transition hover:opacity-85 dark:bg-white dark:text-black">
                 {user.name.slice(0, 1).toUpperCase()}
@@ -131,8 +131,6 @@ export function Header() {
                 </div>
               )}
             </div>
-          ) : (
-            <Link href="/login" className="hidden rounded-full bg-ink px-3.5 py-1.5 text-[13px] font-medium text-white transition hover:opacity-85 dark:bg-white dark:text-black md:inline-flex">Sign in</Link>
           )}
           <div className="grid h-9 w-9 place-items-center text-ink dark:text-white lg:hidden">
             <Burger checked={menuOpen} onChange={setMenuOpen} label="Toggle menu" />
@@ -153,7 +151,6 @@ export function Header() {
           </nav>
           <div className="mt-4 flex gap-2 pb-1">
             <Link href="/submit" onClick={() => setMenuOpen(false)} className="flex-1 rounded-full bg-ink py-2.5 text-center text-sm font-medium text-white dark:bg-white dark:text-black">Submit opportunity</Link>
-            {!user && <Link href="/login" onClick={() => setMenuOpen(false)} className="flex-1 rounded-full border border-black/15 py-2.5 text-center text-sm font-medium dark:border-white/20">Sign in</Link>}
           </div>
         </div>
       )}
