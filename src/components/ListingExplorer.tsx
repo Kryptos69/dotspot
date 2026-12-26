@@ -1,5 +1,5 @@
 "use client";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter, useSearchParams, usePathname } from "next/navigation";
 import { ArrowDownWideNarrow, Check, PanelLeftClose, PanelLeftOpen, Search, SearchX, SlidersHorizontal, X } from "lucide-react";
 import type { Opportunity } from "@/lib/types";
@@ -24,19 +24,31 @@ export function ListingExplorer({ opportunities, initialCategory, lockCategory =
   const [hideDesktop, setHideDesktop] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  const filters: FilterState = useMemo(() => {
+  const urlFilters: FilterState = useMemo(() => {
     const f = paramsToFilters(new URLSearchParams(sp.toString()));
     if (initialCategory) f.category = initialCategory;
     return f;
   }, [sp, initialCategory]);
 
-  const results = useMemo(() => applyFilters(opportunities, filters), [opportunities, filters]);
+  // Efficiency: typing filters instantly from local state; the URL (shareable
+  // state) syncs quietly after a short pause instead of on every keystroke.
+  const [localFilters, setLocalFilters] = useState<FilterState | null>(null);
+  const filters: FilterState = localFilters ?? urlFilters;
 
+  useEffect(() => { setLocalFilters(null); }, [sp.toString()]);
+
+  const syncTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const setFilters = (f: FilterState) => {
-    const params = filtersToParams(f);
-    router.replace(`${pathname}${params.toString() ? `?${params.toString()}` : ""}`, { scroll: false });
+    setLocalFilters(f);
     setVisible(PAGE_SIZE);
+    if (syncTimer.current) clearTimeout(syncTimer.current);
+    syncTimer.current = setTimeout(() => {
+      const params = filtersToParams(f);
+      router.replace(`${pathname}${params.toString() ? `?${params.toString()}` : ""}`, { scroll: false });
+    }, 350);
   };
+
+  const results = useMemo(() => applyFilters(opportunities, filters), [opportunities, filters]);
   const set = (patch: Partial<FilterState>) => setFilters({ ...filters, ...patch });
 
   const activeChips: Array<{ label: string; clear: () => void }> = [];

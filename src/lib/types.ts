@@ -119,6 +119,14 @@ export interface UserPreferences {
   notifications: { deadlineReminders: boolean; newAlerts: boolean; categoryAlerts: boolean; submissionUpdates: boolean; emailDigest: boolean };
 }
 
+export type PipelineStage = "saved" | "applied" | "interview" | "offer";
+
+export interface TrackerEntry {
+  stage: PipelineStage;
+  note: string;
+  updatedAt: string;
+}
+
 export interface AppNotification {
   id: string;
   title: string;

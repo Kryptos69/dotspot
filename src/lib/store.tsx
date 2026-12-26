@@ -1,11 +1,12 @@
 "use client";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
-import type { AppNotification, AppUser, Report, Submission, UserPreferences } from "./types";
+import type { AppNotification, AppUser, PipelineStage, Report, Submission, TrackerEntry, UserPreferences } from "./types";
 import { isSupabaseConfigured } from "./supabase";
 
 const LS = {
   user: "dotspot.user", prefs: "dotspot.prefs", saved: "dotspot.saved",
   submissions: "dotspot.submissions", reports: "dotspot.reports", notifications: "dotspot.notifications", theme: "dotspot.theme",
+  tracker: "dotspot.tracker",
 };
 
 function load<T>(key: string, fallback: T): T {
@@ -46,6 +47,9 @@ interface StoreCtx {
   markAllRead: () => void;
   pushNotification: (n: Omit<AppNotification, "id" | "createdAt" | "read">) => void;
   updateUser: (patch: Partial<AppUser>) => void;
+  tracker: Record<string, TrackerEntry>;
+  setStage: (slug: string, stage: PipelineStage) => void;
+  setNote: (slug: string, note: string) => void;
 }
 
 const Ctx = createContext<StoreCtx | null>(null);
@@ -57,6 +61,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [submissions, setSubmissions] = useState<Submission[]>([]);
   const [reports, setReports] = useState<Report[]>([]);
   const [notifications, setNotifications] = useState<AppNotification[]>(SEED_NOTIFICATIONS);
+  const [tracker, setTrackerState] = useState<Record<string, TrackerEntry>>({});
   const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
@@ -66,6 +71,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     setSubmissions(load<Submission[]>(LS.submissions, []));
     setReports(load<Report[]>(LS.reports, []));
     setNotifications(load<AppNotification[]>(LS.notifications, SEED_NOTIFICATIONS));
+    setTrackerState(load<Record<string, TrackerEntry>>(LS.tracker, {}));
     setHydrated(true);
   }, []);
 
@@ -74,6 +80,16 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const toggleSaved = useCallback((slug: string) => {
     setSaved((prev) => { const next = prev.includes(slug) ? prev.filter((s) => s !== slug) : [slug, ...prev]; save(LS.saved, next); return next; });
   }, []);
+  const patchTracker = (slug: string, patch: Partial<TrackerEntry>) => {
+    setTrackerState((prev) => {
+      const cur: TrackerEntry = prev[slug] ?? { stage: "saved", note: "", updatedAt: new Date().toISOString() };
+      const next = { ...prev, [slug]: { ...cur, ...patch, updatedAt: new Date().toISOString() } };
+      save(LS.tracker, next);
+      return next;
+    });
+  };
+  const setStage = useCallback((slug: string, stage: PipelineStage) => patchTracker(slug, { stage }), []);
+  const setNote = useCallback((slug: string, note: string) => patchTracker(slug, { note }), []);
   const addSubmission = useCallback((s: Submission) => { setSubmissions((p) => { const n = [s, ...p]; save(LS.submissions, n); return n; }); }, []);
   const updateSubmission = useCallback((id: string, patch: Partial<Submission>) => { setSubmissions((p) => { const n = p.map((s) => (s.id === id ? { ...s, ...patch } : s)); save(LS.submissions, n); return n; }); }, []);
   const addReport = useCallback((r: Report) => { setReports((p) => { const n = [r, ...p]; save(LS.reports, n); return n; }); }, []);
@@ -104,7 +120,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     logout, saved, toggleSaved, prefs, setPrefs,
     submissions, addSubmission, updateSubmission, reports, addReport, resolveReport,
     notifications, markRead, markAllRead, pushNotification, updateUser,
-  }), [user, saved, prefs, submissions, reports, notifications, logout, toggleSaved, setPrefs, addSubmission, updateSubmission, addReport, resolveReport, markRead, markAllRead, pushNotification, updateUser]);
+    tracker, setStage, setNote,
+  }), [user, saved, prefs, submissions, reports, notifications, logout, toggleSaved, setPrefs, addSubmission, updateSubmission, addReport, resolveReport, markRead, markAllRead, pushNotification, updateUser, tracker, setStage, setNote]);
 
   // Always provide context (even before hydration) so SSR-prerendered pages
   // can call useStore(); localStorage-backed state fills in after mount.
