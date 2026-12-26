@@ -35,7 +35,8 @@ export function ListingExplorer({ opportunities, initialCategory, lockCategory =
   const [localFilters, setLocalFilters] = useState<FilterState | null>(null);
   const filters: FilterState = localFilters ?? urlFilters;
 
-  useEffect(() => { setLocalFilters(null); }, [sp.toString()]);
+  const spString = sp.toString();
+  useEffect(() => { setLocalFilters(null); }, [spString]);
 
   const syncTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const setFilters = (f: FilterState) => {
