@@ -104,25 +104,25 @@ export function ListingExplorer({ opportunities, initialCategory, lockCategory =
         <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center">
           <div className="relative flex-1">
             <Search size={16} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-neutral-400" />
-            <Input value={filters.q} onChange={(e) => set({ q: e.target.value })} placeholder="Search titles, organisations, skills, ecosystems…" aria-label="Search opportunities" className="rounded-full border-black/[0.06] bg-white/60 py-2.5 pl-10 shadow-[inset_0_1px_0_rgba(255,255,255,0.7)] backdrop-blur-xl dark:border-white/10 dark:bg-white/10 dark:shadow-none" />
+            <Input value={filters.q} onChange={(e) => set({ q: e.target.value })} placeholder="Search titles, organisations, skills, ecosystems…" aria-label="Search opportunities" className="rounded-full border-black/[0.06] bg-white/60 pl-11 shadow-[inset_0_1px_0_rgba(255,255,255,0.7)] backdrop-blur-md dark:border-white/10 dark:bg-white/10 dark:shadow-none" />
           </div>
           <div className="flex items-center gap-2">
             {/* Mobile: open/close filter sheet */}
             <button type="button" onClick={() => setMobileOpen((v) => !v)} aria-expanded={mobileOpen}
-              className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-neutral-100 px-4 py-2.5 text-[13px] font-medium text-ink transition active:scale-[0.98] dark:bg-white/10 dark:text-white lg:hidden">
-              <SlidersHorizontal size={15} /> {mobileOpen ? "Hide filters" : "Filters"}
-              {activeChips.length > 0 && <span className="rounded-full bg-black px-1.5 py-px text-[10px] font-semibold text-white dark:bg-white dark:text-black">{activeChips.length}</span>}
+              className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-full bg-neutral-100 px-4 text-[13px] font-medium leading-none text-ink transition active:scale-[0.98] dark:bg-white/10 dark:text-white lg:hidden">
+              <SlidersHorizontal size={15} className="shrink-0" /> {mobileOpen ? "Hide filters" : "Filters"}
+              {activeChips.length > 0 && <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-black px-1 text-[10px] font-semibold leading-none text-white dark:bg-white dark:text-black">{activeChips.length}</span>}
             </button>
             {/* Desktop: hide/show panel for a full-width board */}
             <button type="button" onClick={() => setHideDesktop((v) => !v)} aria-expanded={!hideDesktop}
-              className="hidden shrink-0 items-center gap-2 rounded-full bg-neutral-100 px-4 py-2.5 text-[13px] font-medium text-ink transition hover:bg-neutral-200 active:scale-[0.98] dark:bg-white/10 dark:text-white dark:hover:bg-white/15 lg:inline-flex">
-              {hideDesktop ? <PanelLeftOpen size={15} /> : <PanelLeftClose size={15} />}
+              className="hidden h-11 shrink-0 items-center gap-2 rounded-full bg-neutral-100 px-4 text-[13px] font-medium leading-none text-ink transition hover:bg-neutral-200 active:scale-[0.98] dark:bg-white/10 dark:text-white dark:hover:bg-white/15 lg:inline-flex">
+              {hideDesktop ? <PanelLeftOpen size={15} className="shrink-0" /> : <PanelLeftClose size={15} className="shrink-0" />}
               {hideDesktop ? "Show filters" : "Hide filters"}
             </button>
-            <label className="flex shrink-0 items-center gap-2 text-neutral-500">
-              <ArrowDownWideNarrow size={15} aria-hidden />
+            <label className="flex h-11 shrink-0 items-center gap-2 rounded-full bg-neutral-100 pl-3.5 pr-1 dark:bg-white/10">
+              <ArrowDownWideNarrow size={15} className="shrink-0 text-neutral-500" aria-hidden />
               <span className="sr-only">Sort by</span>
-              <Select value={filters.sort} onChange={(e) => set({ sort: e.target.value as FilterState["sort"] })} className="w-auto rounded-full border-transparent bg-neutral-100 py-2.5 text-[13px] dark:border-transparent dark:bg-white/10" aria-label="Sort opportunities">
+              <Select value={filters.sort} onChange={(e) => set({ sort: e.target.value as FilterState["sort"] })} className="h-9 w-auto rounded-full border-transparent bg-transparent py-0 pl-0 pr-1 text-[13px] leading-none dark:bg-transparent" aria-label="Sort opportunities">
                 <option value="newest">Newest first</option>
                 <option value="deadline">Deadline: soonest</option>
                 <option value="reward">Highest reward</option>

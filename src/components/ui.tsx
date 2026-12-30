@@ -18,12 +18,12 @@ export function Button({ className, variant = "primary", ...props }: ButtonHTMLA
 }
 
 export function Input({ className, ...props }: InputHTMLAttributes<HTMLInputElement>) {
-  return <input {...props} className={cn("w-full rounded-xl border border-neutral-300 bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-neutral-400 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20 dark:border-neutral-700 dark:bg-neutral-900 dark:text-white", className)} />;
+  return <input {...props} className={cn("h-11 w-full rounded-xl border border-neutral-300 bg-white px-4 text-sm leading-none text-ink placeholder:text-neutral-400 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20 dark:border-neutral-700 dark:bg-neutral-900 dark:text-white", className)} />;
 }
 
 export function Select({ className, children, ...props }: SelectHTMLAttributes<HTMLSelectElement>) {
   return (
-    <select {...props} className={cn("w-full rounded-xl border border-neutral-300 bg-white px-3 py-2.5 text-sm text-ink focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20 dark:border-neutral-700 dark:bg-neutral-900 dark:text-white", className)}>
+    <select {...props} className={cn("h-11 w-full rounded-xl border border-neutral-300 bg-white px-3.5 text-sm leading-none text-ink focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20 dark:border-neutral-700 dark:bg-neutral-900 dark:text-white", className)}>
       {children}
     </select>
   );

@@ -109,7 +109,7 @@ export default function SavedPage() {
                     ) : null}
                   </div>
 
-                  <div className="flex shrink-0 flex-col items-end gap-2">
+                  <div className="flex shrink-0 items-center gap-1.5 pt-0.5">
                     <a href={o.applicationUrl} target="_blank" rel="noopener noreferrer" aria-label={`Open official page for ${o.title}`}
                       className="grid h-9 w-9 place-items-center rounded-full border border-black/10 text-neutral-500 transition hover:border-black hover:text-ink dark:border-white/15 dark:text-neutral-400 dark:hover:border-white dark:hover:text-white">
                       <ExternalLink size={15} />
@@ -133,7 +133,7 @@ export default function SavedPage() {
                             type="button" onClick={() => setStage(o.slug, s.key)} aria-pressed={current}
                             aria-label={`Move ${o.title} to ${s.label}`}
                             className={cn(
-                              "inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-medium transition active:scale-95",
+                              "inline-flex h-8 items-center gap-1 rounded-full px-3 text-xs font-medium leading-none transition active:scale-95",
                               current ? "bg-black text-white dark:bg-white dark:text-black" : done ? "bg-neutral-200 text-neutral-700 dark:bg-white/15 dark:text-neutral-200" : "text-neutral-400 hover:text-ink dark:text-neutral-500 dark:hover:text-white"
                             )}>
                             {done && <Check size={12} strokeWidth={3} aria-hidden />}

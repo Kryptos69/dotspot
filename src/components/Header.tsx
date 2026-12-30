@@ -83,14 +83,14 @@ export function Header() {
             type="button"
             onClick={() => window.dispatchEvent(new Event("dotspot:open-search"))}
             aria-label="Search opportunities (Control K)"
-            className="relative hidden w-44 items-center gap-2 rounded-full border border-black/[0.04] bg-white/50 py-1.5 pl-8 pr-2.5 text-left text-[13px] text-neutral-400 shadow-[inset_0_1px_0_rgba(255,255,255,0.6)] backdrop-blur-xl transition hover:bg-white/70 hover:text-neutral-500 dark:border-white/[0.08] dark:bg-white/10 dark:shadow-none dark:hover:bg-white/15 md:flex lg:w-52"
+            className="relative hidden h-9 w-44 items-center gap-2 rounded-full border border-black/[0.04] bg-white/50 pl-9 pr-2.5 text-left text-[13px] leading-none text-neutral-400 shadow-[inset_0_1px_0_rgba(255,255,255,0.6)] backdrop-blur-xl transition hover:bg-white/70 hover:text-neutral-500 dark:border-white/[0.08] dark:bg-white/10 dark:shadow-none dark:hover:bg-white/15 md:flex lg:w-52"
           >
-            <Search size={14} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2" />
-            <span className="flex-1">Search</span>
-            <kbd className="rounded-md bg-black/[0.06] px-1.5 py-0.5 text-[10px] font-medium text-neutral-500 dark:bg-white/10 dark:text-neutral-300">⌘K</kbd>
+            <Search size={14} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <span className="flex-1 leading-none">Search</span>
+            <kbd className="flex h-5 items-center rounded-md bg-black/[0.06] px-1.5 text-[10px] font-medium leading-none text-neutral-500 dark:bg-white/10 dark:text-neutral-300">⌘K</kbd>
           </button>
-          <Link href="/submit" className="hidden items-center gap-1 rounded-full bg-ink px-3.5 py-1.5 text-[13px] font-medium text-white transition hover:opacity-85 dark:bg-white dark:text-black md:inline-flex">
-            <Plus size={14} /> Submit
+          <Link href="/submit" className="hidden h-9 items-center gap-1.5 rounded-full bg-ink px-4 text-[13px] font-medium leading-none text-white transition hover:opacity-85 dark:bg-white dark:text-black md:inline-flex">
+            <Plus size={14} className="shrink-0" /> Submit
           </Link>
           <Link href="/notifications" aria-label={`Notifications${unread ? `, ${unread} unread` : ""}`} className="relative grid h-9 w-9 place-items-center rounded-full text-neutral-500 transition hover:bg-neutral-100 hover:text-ink dark:text-neutral-400 dark:hover:bg-white/10 dark:hover:text-white">
             <Bell size={17} />
@@ -142,7 +142,7 @@ export function Header() {
         <div className="border-t border-black/[0.06] bg-white/95 px-4 py-4 backdrop-blur-xl dark:border-white/[0.08] dark:bg-black/90 lg:hidden">
           <form onSubmit={submitSearch} className="relative mb-3 md:hidden" role="search">
             <Search size={15} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-neutral-400" />
-            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search opportunities" aria-label="Search opportunities" className="w-full rounded-full bg-neutral-100 py-2.5 pl-9 pr-3 text-sm text-ink placeholder:text-neutral-400 focus:outline-none dark:bg-white/10 dark:text-white" />
+            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search opportunities" aria-label="Search opportunities" className="h-11 w-full rounded-full bg-neutral-100 pl-10 pr-4 text-sm leading-none text-ink placeholder:text-neutral-400 focus:outline-none dark:bg-white/10 dark:text-white" />
           </form>
           <nav className="divide-y divide-neutral-100 dark:divide-white/[0.06]" aria-label="Mobile">
             {[...PRIMARY, { href: "/calendar", label: "Calendar" }, ...CATEGORIES.slice(0, 6).map((c) => ({ href: `/${c.slug}`, label: c.label }))].map((l, i) => (

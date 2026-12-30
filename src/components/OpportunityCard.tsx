@@ -61,22 +61,24 @@ export function OpportunityCard({ o, dark = false }: { o: Opportunity; dark?: bo
           </p>
         </div>
 
-        <div className="flex shrink-0 items-center gap-1 sm:gap-2">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <span className={cn("hidden items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.12em] sm:flex",
             dark ? "text-neutral-300" : status === "closed" ? "text-neutral-400" : "text-neutral-600 dark:text-neutral-300")} aria-label={`Status: ${meta.label}`}>
-            <span className={cn("h-2 w-2 rounded-full", DOT[status], dark && status === "open" && "bg-white")} aria-hidden />
-            <span className="hidden lg:inline">{meta.label}</span>
+            <span className={cn("h-2 w-2 shrink-0 rounded-full", DOT[status], dark && status === "open" && "bg-white")} aria-hidden />
+            <span className="hidden leading-none lg:inline">{meta.label}</span>
           </span>
           <button
             onClick={(e) => { e.preventDefault(); e.stopPropagation(); toggleSaved(o.slug); }}
             aria-pressed={isSaved}
             aria-label={isSaved ? `Remove ${o.title} from saved` : `Save ${o.title}`}
-            className={cn("relative z-20 grid h-9 w-9 place-items-center rounded-full transition",
+            className={cn("relative z-20 grid h-9 w-9 shrink-0 place-items-center rounded-full transition",
               isSaved ? (dark ? "text-white" : "text-ink dark:text-white") : (dark ? "text-neutral-500 hover:text-white" : "text-neutral-300 hover:text-ink dark:text-neutral-600 dark:hover:text-white"))}
           >
-            <Bookmark size={17} fill={isSaved ? "currentColor" : "none"} />
+            <Bookmark size={16} fill={isSaved ? "currentColor" : "none"} />
           </button>
-          <ArrowUpRight size={17} className={cn("hidden transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 sm:block", dark ? "text-neutral-500 group-hover:text-white" : "text-neutral-300 group-hover:text-ink dark:text-neutral-600 dark:group-hover:text-white")} aria-hidden />
+          <span className={cn("hidden h-9 w-9 place-items-center sm:grid", dark ? "text-neutral-500 group-hover:text-white" : "text-neutral-300 group-hover:text-ink dark:text-neutral-600 dark:group-hover:text-white")} aria-hidden>
+            <ArrowUpRight size={16} className="transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </span>
         </div>
       </div>
     </li>

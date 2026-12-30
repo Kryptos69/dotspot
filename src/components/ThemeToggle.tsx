@@ -1,8 +1,9 @@
 "use client";
 import { Moon, Sun } from "lucide-react";
 import { useEffect, useState } from "react";
+import { cn } from "@/lib/utils";
 
-export function ThemeToggle() {
+export function ThemeToggle({ className }: { className?: string }) {
   const [dark, setDark] = useState(false);
   useEffect(() => {
     const saved = localStorage.getItem("dotspot.theme");
@@ -18,7 +19,7 @@ export function ThemeToggle() {
     localStorage.setItem("dotspot.theme", next ? "dark" : "light");
   };
   return (
-    <button onClick={toggle} aria-label={dark ? "Switch to light theme" : "Switch to dark theme"} className="grid h-9 w-9 place-items-center rounded-full text-neutral-500 transition hover:bg-neutral-100 hover:text-ink dark:text-neutral-400 dark:hover:bg-white/10 dark:hover:text-white">
+    <button onClick={toggle} aria-label={dark ? "Switch to light theme" : "Switch to dark theme"} className={cn("grid h-9 w-9 place-items-center rounded-full text-neutral-500 transition hover:bg-neutral-100 hover:text-ink dark:text-neutral-400 dark:hover:bg-white/10 dark:hover:text-white", className)}>
       {dark ? <Sun size={18} /> : <Moon size={18} />}
     </button>
   );
